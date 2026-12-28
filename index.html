@@ -927,16 +927,9 @@
       display: block;
     }
 
-    /* Flip Card Back Mini Photo Frame (#appreciation) */
+    /* Flip card back cleanly centered without photo thumbnail (10-photo layout) */
     .flip-card-media {
-      width: 68px;
-      height: 68px;
-      border-radius: 12px;
-      overflow: hidden;
-      border: 1.5px solid rgba(212, 175, 55, 0.65);
-      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.18);
-      background: #121a31;
-      flex-shrink: 0;
+      display: none !important;
     }
 
     .flip-card-media img {
@@ -2674,7 +2667,6 @@
           <br />&bull; <strong>#home:</strong> home-1.jpg, home-2.jpg
           <br />&bull; <strong>#letter:</strong> letter-1.jpg, letter-2.jpg
           <br />&bull; <strong>#memories:</strong> memory-1.jpg &ndash; memory-4.jpg
-          <br />&bull; <strong>#appreciation:</strong> card-1.jpg &ndash; card-4.jpg
           <br />&bull; <strong>#wishes:</strong> wish-1.jpg, wish-2.jpg
         </p>
       </section>
@@ -2830,12 +2822,6 @@
         "photos/memory-2.jpg",
         "photos/memory-3.jpg",
         "photos/memory-4.jpg"
-      ],
-      "cards": [
-        "photos/card-1.jpg",
-        "photos/card-2.jpg",
-        "photos/card-3.jpg",
-        "photos/card-4.jpg"
       ],
       "wishes": [
         { "src": "photos/wish-1.jpg", "caption": "Here's to 2027" },
@@ -3327,11 +3313,10 @@
           timeline.appendChild(item);
         });
 
-        // Appreciation flip cards
+        // Appreciation flip cards (clean 3D cards, no photo slots)
         const grid = $('#flip-cards-grid');
         grid.innerHTML = '';
         (state.cards || []).forEach((c, idx) => {
-          const cardSrc = (state.photos && state.photos.cards && state.photos.cards[idx]) || `photos/card-${idx + 1}.jpg`;
           const card = document.createElement('div');
           card.className = 'flip-card';
           card.setAttribute('role', 'button');
@@ -3346,7 +3331,6 @@
                 <span class="flip-tap-hint">Tap to reveal</span>
               </div>
               <div class="flip-face flip-back">
-                <div class="flip-card-media">${createLocalFrameHTML(cardSrc, c.title, true)}</div>
                 <h3 class="flip-back-title">${escapeHTML(c.title)}</h3>
                 <p class="flip-back-text">${escapeHTML(c.text)}</p>
               </div>
