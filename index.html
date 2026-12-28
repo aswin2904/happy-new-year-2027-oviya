@@ -2320,6 +2320,26 @@
     }
     .drawer-note { color: #845068; }
 
+    /* Hide settings gear from visitors unless owner mode is unlocked */
+    #settings-toggle {
+      display: none;
+    }
+    body.is-owner #settings-toggle {
+      display: grid;
+    }
+
+    /* Hide main app completely from view while countdown gate is locked */
+    body.is-countdown-locked #app {
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    .cd-lock-icon {
+      cursor: default;
+      user-select: none;
+      -webkit-tap-highlight-color: transparent;
+    }
+
     /* ============================================================
        COUNTDOWN LOCK SCREEN (Opens Dec 31, 2026 at 11:00 PM IST)
        ============================================================ */
@@ -2979,7 +2999,8 @@
     ],
     "countdown": {
       "enabled": true,
-      "unlockAt": "2026-12-31T23:00:00+05:30"
+      "unlockAt": "2026-12-31T23:00:00+05:30",
+      "ownerPin": "2027"
     },
     "photos": {
       "home": [
@@ -4349,6 +4370,7 @@
       const backdrop = $('#drawer-backdrop');
 
       function openDrawer() {
+        if (!isOwnerMode()) return;
         syncDrawerInputs();
         drawer.classList.add('open');
         backdrop.classList.add('open');
@@ -4519,6 +4541,15 @@
         const cAudio = clone.querySelector('#audio-toggle');
         if (cAudio) cAudio.classList.remove('playing');
 
+        const cBody = clone.querySelector('body');
+        if (cBody) cBody.classList.remove('is-owner', 'is-countdown-locked');
+
+        const cGate = clone.querySelector('#countdown-gate');
+        if (cGate) {
+          cGate.classList.remove('is-locked');
+          cGate.removeAttribute('style');
+        }
+
         // Clear inline GSAP styles on pages so cover boots fresh
         clone.querySelectorAll('.page').forEach((p) => {
           p.classList.remove('is-active');
@@ -4543,6 +4574,58 @@
         setTimeout(() => URL.revokeObjectURL(url), 1500);
       });
 
+      /* Owner-mode lock: keeps Settings hidden from Oviya before & after unlock */
+      const OWNER_PIN = String((state.countdown && state.countdown.ownerPin) || '2027');
+      const OWNER_SESSION_KEY = 'oviya_keepsake_owner_unlocked';
+
+      function isOwnerMode() {
+        try {
+          return sessionStorage.getItem(OWNER_SESSION_KEY) === '1';
+        } catch (e) {
+          return false;
+        }
+      }
+
+      function enableOwnerMode() {
+        try {
+          sessionStorage.setItem(OWNER_SESSION_KEY, '1');
+        } catch (e) {}
+        document.body.classList.add('is-owner');
+        openDrawer();
+      }
+
+      // Check URL ?owner=2027 shortcut for Aswin
+      (function checkOwnerUrl() {
+        try {
+          const params = new URLSearchParams(window.location.search);
+          if (params.get('owner') === OWNER_PIN) {
+            sessionStorage.setItem(OWNER_SESSION_KEY, '1');
+          }
+          if (isOwnerMode()) {
+            document.body.classList.add('is-owner');
+          }
+        } catch (e) {}
+      })();
+
+      // Secret 5-tap on the golden star icon above the countdown unlocks owner PIN prompt
+      let starTapCount = 0;
+      let starTapTimer = null;
+      const lockIconEl = $('.cd-lock-icon');
+      if (lockIconEl) {
+        lockIconEl.addEventListener('click', () => {
+          starTapCount++;
+          clearTimeout(starTapTimer);
+          starTapTimer = setTimeout(() => { starTapCount = 0; }, 1600);
+          if (starTapCount >= 5) {
+            starTapCount = 0;
+            const entered = window.prompt('Owner PIN:');
+            if (entered === OWNER_PIN) {
+              enableOwnerMode();
+            }
+          }
+        });
+      }
+
       /* ---------------------------------------------------------
          7b. Countdown Lock Gate (Dec 31, 2026 · 11:00 PM IST)
          --------------------------------------------------------- */
@@ -4566,11 +4649,13 @@
             ease: 'power3.out',
             onComplete: () => {
               gate.classList.remove('is-locked');
+              document.body.classList.remove('is-countdown-locked');
               gsap.set(gate, { clearProps: 'opacity,visibility,transform' });
             }
           });
         } else {
           gate.classList.remove('is-locked');
+          document.body.classList.remove('is-countdown-locked');
         }
       }
 
@@ -4585,12 +4670,14 @@
         const cd = state.countdown || { enabled: true, unlockAt: '2026-12-31T23:00:00+05:30' };
         if (!cd.enabled || previewBypassed) {
           gate.classList.remove('is-locked');
+          document.body.classList.remove('is-countdown-locked');
           return;
         }
 
         const targetMs = Date.parse(cd.unlockAt);
         if (Number.isNaN(targetMs) || Date.now() >= targetMs) {
           gate.classList.remove('is-locked');
+          document.body.classList.remove('is-countdown-locked');
           return;
         }
 
@@ -4605,6 +4692,8 @@
         } catch (e) {}
 
         gate.classList.add('is-locked');
+        document.body.classList.add('is-countdown-locked');
+        closeDrawer();
         if (hasGSAP) {
           gsap.fromTo(gate, { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.5 });
         }
