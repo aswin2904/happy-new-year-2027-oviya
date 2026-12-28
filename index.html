@@ -1,0 +1,4349 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>For Oviya — Happy New Year 2027</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=IM+Fell+English:ital@0;1&family=Inter:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,400&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+
+  <style>
+    :root {
+      --navy-deep: #080c18;
+      --navy-mid: #0d1324;
+      --navy-soft: #10172b;
+      --navy-card: rgba(16, 23, 43, 0.72);
+      --gold-light: #f4d06f;
+      --gold: #d4af37;
+      --gold-deep: #a6821e;
+      --gold-glow: rgba(244, 208, 111, 0.32);
+      --ivory: #fdfaf2;
+      --ivory-warm: #f6efe0;
+      --ink-dark: #252019;
+      --ink-muted: #5a5042;
+      --text-light: #f5f1e6;
+      --text-muted: rgba(245, 241, 230, 0.72);
+      --border-gold: rgba(212, 175, 55, 0.34);
+      --font-display: 'Cormorant Garamond', 'Playfair Display', Georgia, serif;
+      --font-serif: 'Playfair Display', 'Cormorant Garamond', Georgia, serif;
+      --font-sans: 'Plus Jakarta Sans', 'Inter', system-ui, -apple-system, sans-serif;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background: radial-gradient(ellipse at 50% 0%, #151e38 0%, #0d1324 42%, #080c18 100%);
+      color: var(--text-light);
+      font-family: var(--font-sans);
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    /* Ambient Starfield & Atmospheric Glows */
+    #starfield-canvas,
+    #confetti-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+    }
+
+    #starfield-canvas { z-index: 0; }
+    #confetti-canvas { z-index: 90; }
+
+    #lantern-layer {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 15;
+      overflow: hidden;
+    }
+
+    .ambient-orb {
+      position: fixed;
+      border-radius: 50%;
+      filter: blur(90px);
+      pointer-events: none;
+      z-index: 1;
+      opacity: 0.45;
+    }
+
+    .orb-1 {
+      width: 44vw;
+      height: 44vw;
+      max-width: 520px;
+      max-height: 520px;
+      top: -14%;
+      left: 50%;
+      transform: translateX(-50%);
+      background: radial-gradient(circle, rgba(244, 208, 111, 0.16), transparent 70%);
+    }
+
+    .orb-2 {
+      width: 36vw;
+      height: 36vw;
+      max-width: 420px;
+      max-height: 420px;
+      bottom: -12%;
+      right: -8%;
+      background: radial-gradient(circle, rgba(212, 175, 55, 0.12), transparent 70%);
+    }
+
+    .orb-3 {
+      width: 30vw;
+      height: 30vw;
+      max-width: 340px;
+      max-height: 340px;
+      bottom: 10%;
+      left: -8%;
+      background: radial-gradient(circle, rgba(114, 146, 224, 0.12), transparent 70%);
+    }
+
+    /* Floating Corner Icons ONLY */
+    .corner-btn {
+      position: fixed;
+      top: 1.15rem;
+      z-index: 120;
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      border: 1px solid rgba(244, 208, 111, 0.28);
+      background: rgba(11, 16, 32, 0.62);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      color: var(--gold-light);
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      transition: border-color 0.25s ease, background 0.25s ease, box-shadow 0.25s ease, color 0.25s ease;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.32);
+    }
+
+    .corner-btn:hover {
+      border-color: var(--gold-light);
+      background: rgba(244, 208, 111, 0.14);
+      box-shadow: 0 0 22px rgba(244, 208, 111, 0.26);
+    }
+
+    .corner-btn:focus-visible {
+      outline: 2px solid var(--gold-light);
+      outline-offset: 3px;
+    }
+
+    #audio-toggle { left: 1.15rem; }
+    #settings-toggle { right: 1.15rem; }
+
+    #audio-toggle .eq-bars {
+      display: none;
+      align-items: flex-end;
+      gap: 2.5px;
+      height: 15px;
+    }
+
+    #audio-toggle.playing .icon-music-off { display: none; }
+    #audio-toggle.playing .eq-bars { display: flex; }
+
+    .eq-bars span {
+      display: block;
+      width: 2.5px;
+      background: var(--gold-light);
+      border-radius: 2px;
+      animation: eqPulse 1s ease-in-out infinite;
+    }
+    .eq-bars span:nth-child(1) { height: 7px; animation-delay: 0s; }
+    .eq-bars span:nth-child(2) { height: 14px; animation-delay: 0.2s; }
+    .eq-bars span:nth-child(3) { height: 9px; animation-delay: 0.4s; }
+
+    @keyframes eqPulse {
+      0%, 100% { transform: scaleY(0.45); opacity: 0.7; }
+      50% { transform: scaleY(1); opacity: 1; }
+    }
+
+    /* Multi-Page Full-Screen Stage */
+    #app {
+      position: relative;
+      z-index: 10;
+      width: 100%;
+      height: 100%;
+    }
+
+    .page {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      overflow-y: auto;
+      overflow-x: hidden;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 4.5rem 1.25rem 2.75rem;
+      visibility: hidden;
+      opacity: 0;
+      pointer-events: none;
+      scrollbar-width: thin;
+      scrollbar-color: rgba(212, 175, 55, 0.35) transparent;
+    }
+
+    .page.is-active {
+      pointer-events: auto;
+    }
+
+    .page-inner {
+      width: 100%;
+      max-width: 960px;
+      margin: auto;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 1.5rem;
+    }
+
+    /* Typography Helpers */
+    .eyebrow {
+      font-family: var(--font-sans);
+      font-size: 0.72rem;
+      font-weight: 500;
+      letter-spacing: 0.28em;
+      text-transform: uppercase;
+      color: var(--gold-light);
+      opacity: 0.9;
+      text-align: center;
+    }
+
+    .page-title {
+      font-family: var(--font-display);
+      font-size: clamp(2.15rem, 5vw, 3.6rem);
+      font-weight: 600;
+      line-height: 1.08;
+      text-align: center;
+      background: linear-gradient(120deg, #fff6dc 0%, #f4d06f 28%, #d4af37 52%, #fff2c2 76%, #f4d06f 100%);
+      background-size: 240% 240%;
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      letter-spacing: 0.01em;
+      animation: goldFlow 6.5s ease-in-out infinite;
+    }
+
+    @keyframes goldFlow {
+      0%, 100% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+    }
+
+    /* Flowing Silk Transition Veil */
+    #transition-veil {
+      position: fixed;
+      inset: -10%;
+      z-index: 80;
+      pointer-events: none;
+      opacity: 0;
+      background: radial-gradient(ellipse at 50% 50%, rgba(244, 208, 111, 0.22) 0%, rgba(212, 175, 55, 0.06) 42%, transparent 72%);
+      mix-blend-mode: screen;
+      will-change: transform, opacity;
+    }
+
+    /* Subtle Golden Cursor Trail Dust */
+    .cursor-dust {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      pointer-events: none;
+      z-index: 95;
+      background: radial-gradient(circle, #fff8d6 0%, #f4d06f 55%, transparent 100%);
+      box-shadow: 0 0 10px rgba(244, 208, 111, 0.85);
+      will-change: transform, opacity;
+    }
+
+    .sparkle-ring {
+      position: fixed;
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      border: 1.5px solid rgba(244, 208, 111, 0.85);
+      pointer-events: none;
+      z-index: 96;
+      will-change: transform, opacity;
+    }
+
+    .page-subtitle {
+      font-family: var(--font-display);
+      font-style: italic;
+      font-size: clamp(1.08rem, 2.2vw, 1.38rem);
+      color: var(--text-muted);
+      text-align: center;
+      max-width: 560px;
+      line-height: 1.45;
+    }
+
+    /* Single Centered Glowing Progression Button */
+    .btn-wrap {
+      margin-top: 0.5rem;
+      display: flex;
+      justify-content: center;
+      width: 100%;
+    }
+
+    .cta-btn {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.65rem;
+      padding: 0.92rem 2.15rem;
+      border-radius: 999px;
+      border: 1px solid rgba(244, 208, 111, 0.7);
+      background: linear-gradient(135deg, rgba(244, 208, 111, 0.22) 0%, rgba(212, 175, 55, 0.1) 100%);
+      color: #fff6dc;
+      font-family: var(--font-sans);
+      font-size: 0.88rem;
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      cursor: pointer;
+      overflow: hidden;
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      box-shadow:
+        0 0 28px rgba(244, 208, 111, 0.2),
+        0 10px 28px rgba(0, 0, 0, 0.38),
+        inset 0 1px 0 rgba(255, 248, 220, 0.35);
+      will-change: transform;
+      touch-action: manipulation;
+      animation: ctaGlow 3.6s ease-in-out infinite;
+    }
+
+    @keyframes ctaGlow {
+      0%, 100% {
+        box-shadow:
+          0 0 24px rgba(244, 208, 111, 0.2),
+          0 10px 28px rgba(0, 0, 0, 0.38),
+          inset 0 1px 0 rgba(255, 248, 220, 0.35);
+      }
+      50% {
+        box-shadow:
+          0 0 40px rgba(244, 208, 111, 0.38),
+          0 12px 32px rgba(0, 0, 0, 0.42),
+          inset 0 1px 0 rgba(255, 248, 220, 0.55);
+      }
+    }
+
+    .cta-btn::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(120deg, transparent 20%, rgba(255, 244, 200, 0.38) 50%, transparent 80%);
+      transform: translateX(-120%);
+      transition: transform 0.65s ease;
+    }
+
+    .cta-btn:hover::before {
+      transform: translateX(120%);
+    }
+
+    .cta-btn:hover {
+      box-shadow:
+        0 0 38px rgba(244, 208, 111, 0.38),
+        0 14px 32px rgba(0, 0, 0, 0.45),
+        inset 0 1px 0 rgba(255, 248, 220, 0.55);
+      border-color: var(--gold-light);
+    }
+
+    .cta-btn:focus-visible {
+      outline: 2px solid var(--gold-light);
+      outline-offset: 4px;
+    }
+
+    .cta-btn svg {
+      width: 16px;
+      height: 16px;
+      flex-shrink: 0;
+    }
+
+    /* Decorative Gold Divider */
+    .gold-rule {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      width: min(240px, 70%);
+      opacity: 0.75;
+    }
+    .gold-rule::before,
+    .gold-rule::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--gold), transparent);
+    }
+    .gold-rule span {
+      color: var(--gold-light);
+      font-size: 0.8rem;
+      line-height: 1;
+    }
+
+    /* ============================================================
+       PAGE 1: #cover — Wax-Sealed Envelope Cover
+       ============================================================ */
+    .cover-stage {
+      perspective: 1400px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 1.5rem;
+    }
+
+    .envelope-wrapper {
+      position: relative;
+      width: min(370px, 88vw);
+      aspect-ratio: 370 / 245;
+      transform-style: preserve-3d;
+      will-change: transform;
+      cursor: pointer;
+      filter: drop-shadow(0 28px 46px rgba(0, 0, 0, 0.6));
+    }
+
+    .env-glow {
+      position: absolute;
+      inset: -18px;
+      border-radius: 26px;
+      background: radial-gradient(circle, rgba(244, 208, 111, 0.28) 0%, transparent 70%);
+      pointer-events: none;
+      z-index: 0;
+      opacity: 0.65;
+    }
+
+    .envelope-back {
+      position: absolute;
+      inset: 0;
+      border-radius: 12px;
+      background: linear-gradient(155deg, #1b243f 0%, #10172b 65%, #0c1122 100%);
+      border: 1px solid rgba(244, 208, 111, 0.36);
+      overflow: hidden;
+      z-index: 1;
+    }
+
+    /* Inner Letter Sheet that peeks out */
+    .envelope-letter {
+      position: absolute;
+      left: 7%;
+      right: 7%;
+      bottom: 8%;
+      height: 82%;
+      border-radius: 8px;
+      background: linear-gradient(180deg, #fdfaf2 0%, #f5edda 100%);
+      border: 1px solid rgba(212, 175, 55, 0.45);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3);
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-start;
+      padding: 1.25rem 1rem 0;
+      color: var(--ink-dark);
+      transform: translateY(0%);
+      will-change: transform;
+    }
+
+    .env-letter-monogram {
+      font-family: var(--font-display);
+      font-size: 0.72rem;
+      letter-spacing: 0.26em;
+      text-transform: uppercase;
+      color: var(--gold-deep);
+      margin-bottom: 0.3rem;
+    }
+
+    .env-letter-title {
+      font-family: var(--font-display);
+      font-style: italic;
+      font-size: 1.35rem;
+      font-weight: 600;
+      color: #2b2316;
+      margin-bottom: 0.65rem;
+    }
+
+    .env-letter-lines {
+      width: 72%;
+      display: flex;
+      flex-direction: column;
+      gap: 0.42rem;
+    }
+
+    .env-letter-lines span {
+      display: block;
+      height: 2px;
+      border-radius: 2px;
+      background: linear-gradient(90deg, transparent, rgba(166, 130, 30, 0.36), transparent);
+    }
+
+    .envelope-pocket {
+      position: absolute;
+      inset: 0;
+      z-index: 3;
+      border-radius: 12px;
+      overflow: hidden;
+      pointer-events: none;
+    }
+
+    .env-left {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(115deg, #1a2340 0%, #121a31 100%);
+      clip-path: polygon(0 0, 52% 52%, 0 100%);
+      border-left: 1px solid rgba(244, 208, 111, 0.25);
+    }
+
+    .env-right {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(245deg, #1a2340 0%, #121a31 100%);
+      clip-path: polygon(100% 0, 48% 52%, 100% 100%);
+      border-right: 1px solid rgba(244, 208, 111, 0.25);
+    }
+
+    .env-bottom {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, #18213b 0%, #11182c 100%);
+      clip-path: polygon(0 100%, 50% 45%, 100% 100%);
+      border-bottom: 1px solid rgba(244, 208, 111, 0.35);
+    }
+
+    .env-bottom-stroke {
+      position: absolute;
+      inset: 0;
+      z-index: 4;
+      pointer-events: none;
+    }
+
+    .envelope-flap {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 58%;
+      transform-origin: top center;
+      transform-style: preserve-3d;
+      z-index: 5;
+      will-change: transform;
+    }
+
+    .flap-face {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, #212c4d 0%, #151d36 100%);
+      clip-path: polygon(0 0, 100% 0, 50% 100%);
+      border-top: 1px solid rgba(244, 208, 111, 0.48);
+      backface-visibility: hidden;
+    }
+
+    .flap-edge {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      backface-visibility: hidden;
+    }
+
+    .wax-seal {
+      position: absolute;
+      top: 52%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 66px;
+      height: 66px;
+      border-radius: 50%;
+      z-index: 6;
+      background:
+        radial-gradient(circle at 32% 28%, #f8dd89 0%, #d4af37 38%, #8f6b14 82%, #6d4f0c 100%);
+      box-shadow:
+        0 6px 20px rgba(0, 0, 0, 0.55),
+        0 0 24px rgba(244, 208, 111, 0.38),
+        inset 0 2px 4px rgba(255, 248, 210, 0.6),
+        inset 0 -3px 6px rgba(74, 52, 6, 0.65);
+      display: grid;
+      place-items: center;
+      border: 2px solid rgba(255, 232, 160, 0.55);
+      will-change: transform, opacity;
+    }
+
+    .wax-seal-inner {
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      border: 1px dashed rgba(94, 67, 10, 0.55);
+      display: grid;
+      place-items: center;
+      font-family: var(--font-display);
+      font-size: 1.55rem;
+      font-weight: 700;
+      color: #463106;
+      text-shadow: 0 1px 0 rgba(255, 240, 185, 0.5);
+    }
+
+    .cover-hint {
+      font-size: 0.72rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: rgba(244, 208, 111, 0.62);
+    }
+
+    /* ============================================================
+       PAGE 2: #home — Instagram / Polaroid Portrait Frame
+       ============================================================ */
+    .ig-tilt-stage {
+      perspective: 1100px;
+      width: 100%;
+      display: flex;
+      justify-content: center;
+    }
+
+    .ig-float-wrap {
+      will-change: transform;
+      display: flex;
+      justify-content: center;
+    }
+
+    .ig-card {
+      position: relative;
+      width: min(372px, 90vw);
+      background: linear-gradient(165deg, rgba(20, 28, 52, 0.92) 0%, rgba(11, 16, 32, 0.96) 100%);
+      border: 1px solid rgba(244, 208, 111, 0.36);
+      border-radius: 20px;
+      padding: 0.9rem 0.9rem 1.2rem;
+      box-shadow:
+        0 30px 70px rgba(0, 0, 0, 0.55),
+        0 0 42px rgba(244, 208, 111, 0.12),
+        inset 0 1px 0 rgba(255, 245, 210, 0.2);
+      transform-style: preserve-3d;
+      will-change: transform;
+      overflow: hidden;
+    }
+
+    .ig-shimmer {
+      position: absolute;
+      inset: -40%;
+      background: linear-gradient(
+        118deg,
+        transparent 38%,
+        rgba(244, 208, 111, 0.14) 50%,
+        transparent 62%
+      );
+      pointer-events: none;
+      z-index: 6;
+      transform: translateX(-70%);
+    }
+
+    .ig-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0.15rem 0.2rem 0.75rem;
+      position: relative;
+      z-index: 2;
+    }
+
+    .ig-profile {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+    }
+
+    .ig-avatar {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      padding: 2px;
+      background: linear-gradient(135deg, #fff0b8, #f4d06f, #a6821e);
+    }
+
+    .ig-avatar-inner {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      background: #0d1324;
+      display: grid;
+      place-items: center;
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 1rem;
+      color: var(--gold-light);
+      overflow: hidden;
+    }
+
+    .ig-avatar-inner img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .ig-meta {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.2;
+    }
+
+    .ig-handle-row {
+      display: flex;
+      align-items: center;
+      gap: 0.35rem;
+    }
+
+    .ig-handle {
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--text-light);
+      letter-spacing: 0.01em;
+    }
+
+    .ig-verified {
+      width: 13px;
+      height: 13px;
+      color: var(--gold-light);
+    }
+
+    .ig-location {
+      font-size: 0.7rem;
+      color: var(--text-muted);
+    }
+
+    .ig-date-pill {
+      font-size: 0.66rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--gold-light);
+      border: 1px solid rgba(244, 208, 111, 0.3);
+      padding: 0.22rem 0.55rem;
+      border-radius: 999px;
+      background: rgba(244, 208, 111, 0.08);
+    }
+
+    /* Dropzone-free Local Photo Frame (Instagram Carousel) */
+    .ig-carousel {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 4 / 4.25;
+      border-radius: 13px;
+      overflow: hidden;
+      background: radial-gradient(circle at 50% 35%, #1c2747 0%, #0d1324 100%);
+      border: 1px solid rgba(244, 208, 111, 0.28);
+      z-index: 2;
+    }
+
+    .ig-slides {
+      display: flex;
+      width: 100%;
+      height: 100%;
+      will-change: transform;
+    }
+
+    .ig-slide {
+      position: relative;
+      flex: 0 0 100%;
+      width: 100%;
+      height: 100%;
+      display: grid;
+      place-items: center;
+      overflow: hidden;
+    }
+
+    .ig-slide img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .ig-carousel-btn {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      border: 1px solid rgba(244, 208, 111, 0.45);
+      background: rgba(8, 12, 24, 0.62);
+      backdrop-filter: blur(8px);
+      color: var(--gold-light);
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      z-index: 5;
+      transition: background 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+    }
+
+    .ig-carousel-btn:hover {
+      background: rgba(244, 208, 111, 0.22);
+      border-color: var(--gold-light);
+    }
+
+    .ig-carousel-prev { left: 10px; }
+    .ig-carousel-next { right: 10px; }
+
+    .ig-dots {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    .ig-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: rgba(244, 208, 111, 0.3);
+      border: none;
+      padding: 0;
+      cursor: pointer;
+      transition: transform 0.25s ease, background 0.25s ease;
+    }
+
+    .ig-dot.active {
+      background: var(--gold-light);
+      transform: scale(1.3);
+      box-shadow: 0 0 8px rgba(244, 208, 111, 0.7);
+    }
+
+    /* Reusable Graceful Local Photo Frame Fallback */
+    .local-frame-placeholder {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 0.45rem;
+      padding: 0.9rem;
+      text-align: center;
+      background:
+        radial-gradient(circle at 50% 35%, rgba(244, 208, 111, 0.12) 0%, rgba(16, 23, 43, 0.85) 68%, #0b1020 100%);
+      color: var(--text-muted);
+    }
+
+    .local-frame-placeholder svg {
+      color: rgba(244, 208, 111, 0.72);
+    }
+
+    .local-frame-label {
+      font-family: var(--font-display);
+      font-style: italic;
+      font-size: 1rem;
+      color: #fff2cc;
+      line-height: 1.2;
+    }
+
+    .local-frame-path {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.66rem;
+      color: rgba(244, 208, 111, 0.75);
+      background: rgba(244, 208, 111, 0.08);
+      border: 1px dashed rgba(244, 208, 111, 0.32);
+      padding: 0.18rem 0.45rem;
+      border-radius: 6px;
+    }
+
+    /* Instagram Polaroid Mini-Frames Strip (#letter & #wishes) */
+    .polaroid-strip {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 1.15rem;
+      width: min(680px, 94vw);
+      margin-top: 0.25rem;
+    }
+
+    .polaroid-frame {
+      width: min(210px, 44vw);
+      background: linear-gradient(165deg, #fffdf7 0%, #f4ebd6 100%);
+      border: 1px solid rgba(212, 175, 55, 0.55);
+      border-radius: 10px;
+      padding: 0.5rem 0.5rem 0.72rem;
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.48), 0 0 24px rgba(244, 208, 111, 0.12);
+      display: flex;
+      flex-direction: column;
+      gap: 0.45rem;
+      will-change: transform;
+    }
+
+    .polaroid-frame.tilt-left { transform: rotate(-2.8deg); }
+    .polaroid-frame.tilt-right { transform: rotate(2.6deg); }
+
+    .polaroid-media {
+      width: 100%;
+      aspect-ratio: 4 / 4;
+      border-radius: 6px;
+      overflow: hidden;
+      background: #10172b;
+      position: relative;
+    }
+
+    .polaroid-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .polaroid-caption {
+      font-family: var(--font-display);
+      font-style: italic;
+      font-size: 0.96rem;
+      font-weight: 600;
+      color: #2f2619;
+      text-align: center;
+      line-height: 1.15;
+    }
+
+    /* Memory Card Photo Frame (#memories) */
+    .memory-media {
+      width: 100%;
+      aspect-ratio: 16 / 10;
+      border-radius: 9px;
+      overflow: hidden;
+      border: 1px solid rgba(244, 208, 111, 0.25);
+      margin-bottom: 0.75rem;
+      background: #0d1324;
+    }
+
+    .memory-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    /* Flip Card Back Mini Photo Frame (#appreciation) */
+    .flip-card-media {
+      width: 68px;
+      height: 68px;
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1.5px solid rgba(212, 175, 55, 0.65);
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.18);
+      background: #121a31;
+      flex-shrink: 0;
+    }
+
+    .flip-card-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .ig-actions {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0.8rem 0.2rem 0.45rem;
+      color: var(--gold-light);
+      position: relative;
+      z-index: 2;
+    }
+
+    .ig-actions-left {
+      display: flex;
+      align-items: center;
+      gap: 0.85rem;
+    }
+
+    .ig-caption {
+      padding: 0 0.25rem;
+      font-size: 0.9rem;
+      line-height: 1.55;
+      color: rgba(245, 241, 230, 0.92);
+      position: relative;
+      z-index: 2;
+    }
+
+    .ig-caption strong {
+      color: var(--gold-light);
+      font-weight: 600;
+      margin-right: 0.35rem;
+    }
+
+    .ig-caption-quote {
+      font-family: var(--font-display);
+      font-style: italic;
+      font-size: 1.18rem;
+      color: #fff5da;
+    }
+
+    .ig-hashtags {
+      padding: 0.45rem 0.25rem 0;
+      font-size: 0.74rem;
+      color: rgba(244, 208, 111, 0.68);
+      letter-spacing: 0.02em;
+      position: relative;
+      z-index: 2;
+    }
+
+    /* ============================================================
+       PAGE 3: #letter — Ancient Heirloom Parchment Scroll
+       ============================================================ */
+    .letter-perspective {
+      perspective: 1400px;
+      width: 100%;
+      display: flex;
+      justify-content: center;
+      padding: 0.75rem 0;
+    }
+
+    .scroll-shell {
+      position: relative;
+      width: min(700px, 94vw);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      will-change: transform, opacity;
+      transform-origin: top center;
+      filter: drop-shadow(0 30px 65px rgba(0, 0, 0, 0.72));
+    }
+
+    /* Rolled antique wooden & brass scroll rods */
+    .scroll-rod {
+      position: relative;
+      width: calc(100% + 22px);
+      height: 22px;
+      border-radius: 999px;
+      z-index: 4;
+      background:
+        linear-gradient(180deg, #8b6032 0%, #c99a54 22%, #6e451e 62%, #3b220d 100%);
+      border: 1px solid rgba(244, 208, 111, 0.45);
+      box-shadow:
+        0 6px 18px rgba(0, 0, 0, 0.65),
+        inset 0 2px 3px rgba(255, 232, 175, 0.35),
+        inset 0 -3px 6px rgba(28, 14, 4, 0.75);
+    }
+
+    .scroll-rod::before,
+    .scroll-rod::after {
+      content: '';
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 18px;
+      height: 28px;
+      border-radius: 6px;
+      background: linear-gradient(180deg, #f8df93 0%, #b88721 48%, #6d4c0b 100%);
+      border: 1px solid rgba(255, 244, 200, 0.6);
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.6);
+    }
+
+    .scroll-rod::before { left: -6px; }
+    .scroll-rod::after { right: -6px; }
+
+    .scroll-rod.top { margin-bottom: -4px; }
+    .scroll-rod.bottom { margin-top: -4px; }
+
+    .stationery {
+      position: relative;
+      width: 100%;
+      background-color: #ecd7ad;
+      background-image:
+        radial-gradient(ellipse at 20% 18%, rgba(255, 248, 224, 0.62) 0%, transparent 55%),
+        radial-gradient(ellipse at 82% 76%, rgba(164, 114, 46, 0.28) 0%, transparent 58%),
+        radial-gradient(ellipse at 50% 50%, rgba(243, 226, 186, 0.4) 0%, rgba(196, 152, 86, 0.22) 100%),
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220' viewBox='0 0 220 220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23n)' opacity='0.14'/%3E%3C/svg%3E");
+      background-size: cover, cover, cover, 220px 220px;
+      color: #2b1b0c;
+      border-radius: 3px;
+      padding: clamp(2rem, 4.8vw, 3.3rem) clamp(1.5rem, 5vw, 3.4rem);
+      box-shadow:
+        inset 0 0 92px rgba(92, 54, 14, 0.46),
+        inset 0 18px 26px rgba(64, 34, 8, 0.34),
+        inset 0 -18px 26px rgba(64, 34, 8, 0.34),
+        0 0 42px rgba(244, 208, 111, 0.14);
+      border-left: 2px solid rgba(110, 68, 22, 0.65);
+      border-right: 2px solid rgba(110, 68, 22, 0.65);
+      will-change: transform, opacity;
+      overflow: hidden;
+    }
+
+    /* Double antique sepia-gold manuscript frame */
+    .stationery::before {
+      content: '';
+      position: absolute;
+      inset: 12px;
+      border: 1.5px double rgba(112, 68, 20, 0.58);
+      pointer-events: none;
+    }
+
+    .stationery::after {
+      content: '';
+      position: absolute;
+      inset: 19px;
+      border: 1px solid rgba(146, 98, 28, 0.36);
+      pointer-events: none;
+    }
+
+    .corner-orn {
+      position: absolute;
+      width: 24px;
+      height: 24px;
+      border-color: #7c4d18;
+      border-style: solid;
+      opacity: 0.82;
+      pointer-events: none;
+      z-index: 2;
+    }
+    .corner-orn::before {
+      content: '✦';
+      position: absolute;
+      font-size: 0.65rem;
+      color: #8c5918;
+      line-height: 1;
+    }
+    .corner-orn.tl { top: 14px; left: 14px; border-width: 2px 0 0 2px; }
+    .corner-orn.tl::before { top: 4px; left: 4px; }
+    .corner-orn.tr { top: 14px; right: 14px; border-width: 2px 2px 0 0; }
+    .corner-orn.tr::before { top: 4px; right: 4px; }
+    .corner-orn.bl { bottom: 14px; left: 14px; border-width: 0 0 2px 2px; }
+    .corner-orn.bl::before { bottom: 4px; left: 4px; }
+    .corner-orn.br { bottom: 14px; right: 14px; border-width: 0 2px 2px 0; }
+    .corner-orn.br::before { bottom: 4px; right: 4px; }
+
+    .letter-crest {
+      text-align: center;
+      margin-bottom: 1.35rem;
+      position: relative;
+      z-index: 1;
+    }
+
+    .letter-date {
+      font-family: 'Cinzel', var(--font-serif);
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.24em;
+      text-transform: uppercase;
+      color: #6b4114;
+      margin-bottom: 0.45rem;
+    }
+
+    .letter-heading-rule {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.55rem;
+      width: 170px;
+      height: auto;
+      background: none;
+      margin: 0.2rem auto 0;
+      color: #7c4d18;
+      font-size: 0.78rem;
+    }
+
+    .letter-heading-rule::before,
+    .letter-heading-rule::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(124, 77, 24, 0.72), transparent);
+    }
+
+    .letter-greeting {
+      font-family: 'IM Fell English', var(--font-display);
+      font-size: clamp(1.78rem, 3.4vw, 2.32rem);
+      font-weight: 400;
+      font-style: italic;
+      color: #2c1a0a;
+      margin-bottom: 1.15rem;
+      position: relative;
+      z-index: 1;
+      text-shadow: 0 1px 0 rgba(255, 244, 214, 0.55);
+    }
+
+    .letter-body {
+      display: flex;
+      flex-direction: column;
+      gap: 1.02rem;
+      position: relative;
+      z-index: 1;
+    }
+
+    .letter-para {
+      font-family: 'IM Fell English', var(--font-display);
+      font-size: clamp(1.08rem, 1.85vw, 1.24rem);
+      line-height: 1.72;
+      color: #36220f;
+      font-weight: 400;
+      letter-spacing: 0.005em;
+    }
+
+    /* Illuminated Medieval Drop Cap on First Paragraph */
+    .letter-body .letter-para:first-child::first-letter {
+      float: left;
+      font-family: 'Cinzel', var(--font-serif);
+      font-size: 3.1rem;
+      font-weight: 700;
+      line-height: 0.84;
+      padding: 0.22rem 0.42rem 0.14rem 0.26rem;
+      margin: 0.18rem 0.55rem 0 0;
+      color: #7a1f16;
+      border: 1.5px solid rgba(122, 31, 22, 0.48);
+      background: linear-gradient(145deg, rgba(255, 242, 200, 0.65), rgba(196, 148, 72, 0.26));
+      box-shadow: inset 0 0 8px rgba(122, 31, 22, 0.14);
+    }
+
+    .letter-signature-wrap {
+      margin-top: 1.75rem;
+      padding-top: 1.05rem;
+      border-top: 1px solid rgba(124, 77, 24, 0.34);
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 1rem;
+      text-align: right;
+      position: relative;
+      z-index: 1;
+    }
+
+    .letter-sign-text {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+    }
+
+    .letter-closing {
+      font-family: 'IM Fell English', var(--font-display);
+      font-style: italic;
+      font-size: 1.12rem;
+      color: #5c3c1b;
+    }
+
+    .letter-sign {
+      font-family: 'Cinzel', var(--font-serif);
+      font-size: clamp(1.45rem, 2.8vw, 1.88rem);
+      font-weight: 700;
+      color: #2d1b0a;
+      letter-spacing: 0.08em;
+      line-height: 1.2;
+    }
+
+    /* Antique Crimson Wax Seal beside signature */
+    .ancient-wax-seal {
+      width: 56px;
+      height: 56px;
+      border-radius: 47% 53% 51% 49% / 49% 46% 54% 51%;
+      background: radial-gradient(circle at 34% 30%, #b53629 0%, #861e14 48%, #540f09 100%);
+      border: 2px solid rgba(206, 94, 74, 0.42);
+      box-shadow:
+        0 6px 14px rgba(56, 16, 10, 0.45),
+        inset 0 2px 5px rgba(255, 160, 140, 0.32),
+        inset 0 -3px 7px rgba(42, 6, 4, 0.72);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      transform: rotate(-8deg);
+    }
+
+    .ancient-wax-seal span {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      border: 1px dashed rgba(244, 208, 111, 0.52);
+      display: grid;
+      place-items: center;
+      font-family: 'Cinzel', serif;
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: rgba(248, 220, 152, 0.9);
+      text-shadow: 0 1px 2px rgba(42, 6, 4, 0.8);
+    }
+
+    /* Warm antique tone for polaroids on the ancient letter page */
+    #page-letter .polaroid-frame {
+      background: linear-gradient(165deg, #f3e4c3 0%, #e0c492 100%);
+      border-color: rgba(124, 77, 24, 0.58);
+      box-shadow: 0 16px 34px rgba(0, 0, 0, 0.52), inset 0 0 18px rgba(102, 60, 18, 0.16);
+    }
+    #page-letter .polaroid-media img {
+      filter: sepia(0.22) contrast(1.03);
+    }
+    #page-letter .polaroid-caption {
+      font-family: 'IM Fell English', var(--font-display);
+      color: #3a2410;
+    }
+
+    /* ============================================================
+       PAGE 4: #memories — 2026 Core Memories Timeline
+       ============================================================ */
+    .timeline {
+      position: relative;
+      width: min(820px, 95vw);
+      padding: 0.6rem 0;
+      display: flex;
+      flex-direction: column;
+      gap: 1.25rem;
+    }
+
+    .timeline-spine {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: 50%;
+      width: 2px;
+      transform: translateX(-50%);
+      transform-origin: top center;
+      background: linear-gradient(180deg, rgba(244, 208, 111, 0.15) 0%, #f4d06f 18%, #d4af37 82%, rgba(212, 175, 55, 0.15) 100%);
+      box-shadow: 0 0 14px rgba(244, 208, 111, 0.45);
+      will-change: transform;
+    }
+
+    .memory-item {
+      position: relative;
+      width: 50%;
+      padding: 0 1.8rem;
+      will-change: transform, opacity;
+    }
+
+    .memory-item.left {
+      align-self: flex-start;
+      text-align: right;
+    }
+
+    .memory-item.right {
+      align-self: flex-end;
+      text-align: left;
+    }
+
+    .memory-dot {
+      position: absolute;
+      top: 1.3rem;
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      background: radial-gradient(circle, #fff3c4 0%, #d4af37 70%);
+      box-shadow: 0 0 16px rgba(244, 208, 111, 0.85), 0 0 0 4px rgba(13, 19, 36, 0.9);
+    }
+
+    .memory-item.left .memory-dot { right: -7px; }
+    .memory-item.right .memory-dot { left: -7px; }
+
+    .memory-card {
+      background: linear-gradient(155deg, rgba(20, 29, 54, 0.86) 0%, rgba(11, 16, 32, 0.92) 100%);
+      border: 1px solid rgba(244, 208, 111, 0.28);
+      border-radius: 14px;
+      padding: 1.15rem 1.35rem;
+      box-shadow: 0 16px 38px rgba(0, 0, 0, 0.38);
+      backdrop-filter: blur(10px);
+      transition: border-color 0.25s ease, transform 0.25s ease;
+    }
+
+    .memory-card:hover {
+      border-color: rgba(244, 208, 111, 0.62);
+    }
+
+    .memory-tag {
+      font-size: 0.66rem;
+      font-weight: 600;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--gold-light);
+      margin-bottom: 0.3rem;
+    }
+
+    .memory-title {
+      font-family: var(--font-display);
+      font-size: 1.42rem;
+      font-weight: 600;
+      color: #fff6dc;
+      margin-bottom: 0.4rem;
+      line-height: 1.2;
+    }
+
+    .memory-text {
+      font-size: 0.86rem;
+      line-height: 1.56;
+      color: var(--text-muted);
+    }
+
+    /* ============================================================
+       PAGE 5: #appreciation — Interactive 3D Flip Cards
+       ============================================================ */
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1.15rem;
+      width: min(740px, 95vw);
+    }
+
+    .flip-card {
+      perspective: 1200px;
+      height: 252px;
+      cursor: pointer;
+      outline: none;
+    }
+
+    .flip-card-inner {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      transform-style: preserve-3d;
+      will-change: transform;
+    }
+
+    .flip-face {
+      position: absolute;
+      inset: 0;
+      border-radius: 16px;
+      padding: 1.35rem 1.3rem;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      gap: 0.55rem;
+      box-shadow: 0 20px 44px rgba(0, 0, 0, 0.42);
+    }
+
+    .flip-front {
+      background: linear-gradient(155deg, rgba(22, 31, 58, 0.92) 0%, rgba(11, 16, 32, 0.95) 100%);
+      border: 1px solid rgba(244, 208, 111, 0.36);
+    }
+
+    .flip-front::before {
+      content: '';
+      position: absolute;
+      inset: 7px;
+      border-radius: 11px;
+      border: 1px solid rgba(244, 208, 111, 0.16);
+      pointer-events: none;
+    }
+
+    .flip-back {
+      transform: rotateY(180deg);
+      background: linear-gradient(160deg, #fffdf7 0%, #f4ebd6 100%);
+      border: 1px solid rgba(212, 175, 55, 0.65);
+      color: var(--ink-dark);
+    }
+
+    .flip-icon {
+      font-size: 1.75rem;
+      line-height: 1;
+      filter: drop-shadow(0 0 12px rgba(244, 208, 111, 0.4));
+    }
+
+    .flip-title {
+      font-family: var(--font-display);
+      font-size: 1.42rem;
+      font-weight: 600;
+      color: #fff4d2;
+      line-height: 1.18;
+    }
+
+    .flip-tap-hint {
+      font-size: 0.68rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: rgba(244, 208, 111, 0.68);
+      margin-top: 0.15rem;
+    }
+
+    .flip-back-title {
+      font-family: var(--font-display);
+      font-size: 1.22rem;
+      font-weight: 700;
+      color: var(--gold-deep);
+    }
+
+    .flip-back-text {
+      font-family: var(--font-display);
+      font-size: 1.06rem;
+      line-height: 1.48;
+      color: #2f2619;
+      font-weight: 500;
+    }
+
+    /* ============================================================
+       PAGE 6: #wishes — 2027 Wish Jar & Floating Lanterns
+       ============================================================ */
+    .wish-layout {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 1.25rem;
+      width: min(760px, 95vw);
+    }
+
+    .jar-stage {
+      position: relative;
+      width: 240px;
+      height: 270px;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      filter: drop-shadow(0 24px 40px rgba(0, 0, 0, 0.55));
+    }
+
+    .jar-svg {
+      width: 100%;
+      height: 100%;
+      overflow: visible;
+    }
+
+    .jar-star {
+      position: absolute;
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 240, 180, 0.55);
+      background: radial-gradient(circle, rgba(255, 246, 206, 0.96) 0%, rgba(244, 208, 111, 0.72) 48%, rgba(212, 175, 55, 0.12) 100%);
+      box-shadow: 0 0 22px rgba(244, 208, 111, 0.78), 0 0 42px rgba(244, 208, 111, 0.25);
+      display: grid;
+      place-items: center;
+      color: #463106;
+      font-size: 1.25rem;
+      cursor: pointer;
+      transition: border-color 0.25s ease, box-shadow 0.25s ease;
+      will-change: transform, opacity;
+      z-index: 4;
+    }
+
+    .jar-star:hover,
+    .jar-star.active {
+      border-color: #fff;
+      box-shadow: 0 0 30px rgba(255, 240, 170, 1), 0 0 60px rgba(244, 208, 111, 0.55);
+    }
+
+    .jar-star[data-wish="0"] { left: 26%; bottom: 48%; }
+    .jar-star[data-wish="1"] { right: 24%; bottom: 38%; }
+    .jar-star[data-wish="2"] { left: 32%; bottom: 20%; }
+    .jar-star[data-wish="3"] { right: 30%; bottom: 16%; }
+
+    .wish-reveal-card {
+      width: min(560px, 94vw);
+      min-height: 112px;
+      border-radius: 16px;
+      background: linear-gradient(155deg, rgba(20, 29, 54, 0.85) 0%, rgba(11, 16, 32, 0.92) 100%);
+      border: 1px solid rgba(244, 208, 111, 0.34);
+      padding: 1.2rem 1.5rem;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 0.35rem;
+      box-shadow: 0 18px 42px rgba(0, 0, 0, 0.36);
+      backdrop-filter: blur(12px);
+    }
+
+    .wish-reveal-title {
+      font-family: var(--font-display);
+      font-size: 1.5rem;
+      font-weight: 600;
+      color: var(--gold-light);
+    }
+
+    .wish-reveal-text {
+      font-size: 0.9rem;
+      line-height: 1.58;
+      color: rgba(245, 241, 230, 0.86);
+      max-width: 460px;
+    }
+
+    .wish-chips {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 0.55rem;
+    }
+
+    .wish-chip {
+      border: 1px solid rgba(244, 208, 111, 0.32);
+      background: rgba(244, 208, 111, 0.08);
+      color: rgba(255, 243, 206, 0.92);
+      font-family: var(--font-sans);
+      font-size: 0.76rem;
+      font-weight: 500;
+      padding: 0.42rem 0.9rem;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: background 0.25s ease, border-color 0.25s ease, transform 0.2s ease;
+    }
+
+    .wish-chip:hover,
+    .wish-chip.active {
+      background: rgba(244, 208, 111, 0.22);
+      border-color: var(--gold-light);
+      color: #fff;
+    }
+
+    /* Floating GSAP Sky Lantern */
+    .sky-lantern {
+      position: absolute;
+      bottom: -70px;
+      width: 36px;
+      height: 46px;
+      pointer-events: none;
+      will-change: transform, opacity;
+      filter: drop-shadow(0 0 18px rgba(244, 208, 111, 0.75));
+    }
+
+    .lantern-body {
+      width: 100%;
+      height: 100%;
+      border-radius: 14px 14px 9px 9px;
+      background: radial-gradient(circle at 50% 62%, #fff8d6 0%, #f4d06f 48%, #c98828 96%);
+      border: 1px solid rgba(255, 245, 200, 0.72);
+      position: relative;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      padding-bottom: 5px;
+    }
+
+    .lantern-flame {
+      width: 10px;
+      height: 12px;
+      border-radius: 50% 50% 45% 45%;
+      background: #ffffff;
+      box-shadow: 0 0 14px #fff2a8, 0 0 26px #f4d06f;
+    }
+
+    .lantern-label {
+      position: absolute;
+      top: -22px;
+      left: 50%;
+      transform: translateX(-50%);
+      white-space: nowrap;
+      font-family: var(--font-display);
+      font-style: italic;
+      font-size: 0.85rem;
+      color: #fff2c4;
+      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.8);
+    }
+
+    /* ============================================================
+       SETTINGS / PERSONALIZE SLIDE-OVER DRAWER
+       ============================================================ */
+    #drawer-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(5, 8, 18, 0.62);
+      backdrop-filter: blur(4px);
+      z-index: 190;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.3s ease;
+    }
+
+    #drawer-backdrop.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    #settings-drawer {
+      position: fixed;
+      top: 0;
+      right: 0;
+      height: 100%;
+      width: min(410px, 94vw);
+      background: linear-gradient(180deg, #10172b 0%, #090d1b 100%);
+      border-left: 1px solid rgba(244, 208, 111, 0.3);
+      box-shadow: -24px 0 60px rgba(0, 0, 0, 0.65);
+      z-index: 200;
+      display: flex;
+      flex-direction: column;
+      transform: translateX(102%);
+      transition: transform 0.38s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    #settings-drawer.open {
+      transform: translateX(0);
+    }
+
+    .drawer-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 1.25rem 1.35rem;
+      border-bottom: 1px solid rgba(244, 208, 111, 0.18);
+    }
+
+    .drawer-title {
+      font-family: var(--font-display);
+      font-size: 1.55rem;
+      font-weight: 600;
+      color: var(--gold-light);
+    }
+
+    .drawer-close {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: 1px solid rgba(244, 208, 111, 0.25);
+      background: transparent;
+      color: var(--text-light);
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+    }
+
+    .drawer-close:hover {
+      border-color: var(--gold-light);
+      color: var(--gold-light);
+    }
+
+    .drawer-body {
+      flex: 1;
+      overflow-y: auto;
+      padding: 1.2rem 1.35rem 1.5rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1.25rem;
+      scrollbar-width: thin;
+      scrollbar-color: rgba(212, 175, 55, 0.35) transparent;
+    }
+
+    .drawer-section {
+      display: flex;
+      flex-direction: column;
+      gap: 0.65rem;
+      padding-bottom: 1.1rem;
+      border-bottom: 1px solid rgba(244, 208, 111, 0.12);
+    }
+
+    .drawer-section-title {
+      font-size: 0.7rem;
+      font-weight: 600;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--gold-light);
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 0.3rem;
+    }
+
+    .field label {
+      font-size: 0.74rem;
+      color: var(--text-muted);
+    }
+
+    .field input[type="text"],
+    .field textarea {
+      width: 100%;
+      border-radius: 9px;
+      border: 1px solid rgba(244, 208, 111, 0.22);
+      background: rgba(8, 12, 24, 0.72);
+      color: var(--text-light);
+      font-family: var(--font-sans);
+      font-size: 0.84rem;
+      padding: 0.55rem 0.72rem;
+      outline: none;
+      transition: border-color 0.2s ease;
+      resize: vertical;
+    }
+
+    .field input[type="text"]:focus,
+    .field textarea:focus {
+      border-color: var(--gold-light);
+    }
+
+    .photo-upload-row {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .photo-preview-thumb {
+      width: 58px;
+      height: 58px;
+      border-radius: 10px;
+      border: 1px solid rgba(244, 208, 111, 0.32);
+      background: rgba(8, 12, 24, 0.7);
+      object-fit: cover;
+      flex-shrink: 0;
+      display: grid;
+      place-items: center;
+      color: var(--gold-light);
+      font-size: 0.7rem;
+      overflow: hidden;
+    }
+
+    .photo-preview-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .drawer-btn-secondary {
+      border: 1px solid rgba(244, 208, 111, 0.35);
+      background: rgba(244, 208, 111, 0.1);
+      color: var(--gold-light);
+      border-radius: 8px;
+      padding: 0.5rem 0.85rem;
+      font-size: 0.78rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background 0.2s ease, border-color 0.2s ease;
+    }
+
+    .drawer-btn-secondary:hover {
+      background: rgba(244, 208, 111, 0.2);
+      border-color: var(--gold-light);
+    }
+
+    .drawer-footer {
+      padding: 1rem 1.35rem 1.25rem;
+      border-top: 1px solid rgba(244, 208, 111, 0.18);
+      display: flex;
+      flex-direction: column;
+      gap: 0.6rem;
+      background: rgba(8, 12, 24, 0.85);
+    }
+
+    .btn-download {
+      width: 100%;
+      border: 1px solid var(--gold-light);
+      background: linear-gradient(135deg, #f4d06f 0%, #d4af37 100%);
+      color: #161108;
+      font-family: var(--font-sans);
+      font-size: 0.84rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      padding: 0.78rem 1rem;
+      border-radius: 10px;
+      cursor: pointer;
+      box-shadow: 0 0 24px rgba(244, 208, 111, 0.28);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .btn-download:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 0 32px rgba(244, 208, 111, 0.48);
+    }
+
+    .drawer-note {
+      font-size: 0.71rem;
+      color: rgba(245, 241, 230, 0.56);
+      text-align: center;
+      line-height: 1.4;
+    }
+
+    /* Responsive Adjustments */
+    @media (max-width: 720px) {
+      .page {
+        padding: 4.5rem 1rem 2.2rem;
+        justify-content: flex-start;
+      }
+
+      .timeline-spine {
+        left: 18px;
+        transform: none;
+      }
+
+      .memory-item,
+      .memory-item.left,
+      .memory-item.right {
+        width: 100%;
+        align-self: stretch;
+        text-align: left;
+        padding: 0 0 0 2.75rem;
+      }
+
+      .memory-item.left .memory-dot,
+      .memory-item.right .memory-dot {
+        left: 12px;
+        right: auto;
+      }
+
+      .cards-grid {
+        grid-template-columns: 1fr;
+        max-width: 390px;
+      }
+
+      .flip-card {
+        height: 235px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .cta-btn::before { transition: none; }
+      #settings-drawer, #drawer-backdrop { transition: none; }
+    }
+
+    /* ============================================================
+       PINK & WHITE DREAMY UI THEME + CLEAN NORMAL STATIONERY
+       ============================================================ */
+    :root {
+      --navy-deep: #ffe6ef;
+      --navy-mid: #fff0f5;
+      --navy-soft: #fff7fa;
+      --navy-card: rgba(255, 255, 255, 0.88);
+      --gold-light: #e85a90;
+      --gold: #f08cb3;
+      --gold-deep: #c93d74;
+      --gold-glow: rgba(232, 90, 144, 0.25);
+      --ivory: #ffffff;
+      --ivory-warm: #fff5f9;
+      --ink-dark: #3d1d2d;
+      --ink-muted: #7b4e63;
+      --text-light: #3b1c2c;
+      --text-muted: #7a4c61;
+      --border-gold: rgba(232, 90, 144, 0.3);
+    }
+
+    /* Rich Multi-Color Dreamy Aurora Background (Pink + Lavender + Peach + Soft Gold + White) */
+    html, body {
+      background:
+        radial-gradient(circle at 12% 18%, rgba(255, 198, 222, 0.92) 0%, transparent 44%),
+        radial-gradient(circle at 86% 16%, rgba(220, 194, 255, 0.88) 0%, transparent 46%),
+        radial-gradient(circle at 80% 82%, rgba(255, 218, 178, 0.9) 0%, transparent 48%),
+        radial-gradient(circle at 18% 84%, rgba(206, 228, 255, 0.82) 0%, transparent 46%),
+        linear-gradient(135deg, #fff5f9 0%, #f9efff 48%, #fff3e8 100%) !important;
+      background-size: 160% 160% !important;
+      animation: auroraDrift 18s ease-in-out infinite alternate;
+      color: #3b1c2c !important;
+    }
+
+    @keyframes auroraDrift {
+      0% { background-position: 0% 0%; }
+      50% { background-position: 100% 45%; }
+      100% { background-position: 35% 100%; }
+    }
+
+    .orb-1 {
+      background: radial-gradient(circle, rgba(255, 142, 190, 0.42), transparent 68%) !important;
+      opacity: 0.8 !important;
+    }
+    .orb-2 {
+      background: radial-gradient(circle, rgba(182, 145, 247, 0.4), transparent 68%) !important;
+      opacity: 0.78 !important;
+    }
+    .orb-3 {
+      background: radial-gradient(circle, rgba(255, 196, 128, 0.44), transparent 68%) !important;
+      opacity: 0.78 !important;
+    }
+    .orb-4 {
+      width: 34vw;
+      height: 34vw;
+      max-width: 380px;
+      max-height: 380px;
+      top: 12%;
+      right: 12%;
+      background: radial-gradient(circle, rgba(148, 206, 255, 0.36), transparent 68%);
+      opacity: 0.72;
+    }
+
+    #transition-veil {
+      background: radial-gradient(ellipse at 50% 50%, rgba(255, 248, 204, 0.72) 0%, rgba(255, 210, 77, 0.24) 45%, transparent 72%);
+      mix-blend-mode: normal;
+    }
+
+    .cursor-dust {
+      background: radial-gradient(circle, #fffbe0 0%, #ffd24d 58%, transparent 100%);
+      box-shadow: 0 0 12px rgba(245, 184, 46, 0.85);
+    }
+
+    .sparkle-ring {
+      border-color: rgba(245, 184, 46, 0.9);
+      box-shadow: 0 0 14px rgba(255, 214, 77, 0.55);
+    }
+
+    .corner-btn {
+      background: rgba(255, 255, 255, 0.82);
+      border-color: rgba(232, 90, 144, 0.3);
+      color: #d43f79;
+      box-shadow: 0 8px 22px rgba(196, 82, 128, 0.16);
+    }
+    .corner-btn:hover {
+      background: #ffffff;
+      border-color: #e85a90;
+      box-shadow: 0 0 22px rgba(232, 90, 144, 0.28);
+    }
+    .eq-bars span { background: #d43f79; }
+
+    .eyebrow { color: #d43f79; font-weight: 600; }
+
+    .page-title {
+      background: linear-gradient(120deg, #d43f79 0%, #a855f7 36%, #f06292 68%, #f59e0b 100%);
+      background-size: 240% 240%;
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .cta-btn {
+      background: linear-gradient(135deg, #ec4899 0%, #c084fc 52%, #f472b6 100%) !important;
+      background-size: 200% 200% !important;
+      animation: ctaGlowPink 3.6s ease-in-out infinite, ctaShift 6s ease-in-out infinite !important;
+    }
+    @keyframes ctaShift {
+      0%, 100% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+    }
+
+    .page-subtitle { color: #7a4c61; }
+
+    .gold-rule::before,
+    .gold-rule::after {
+      background: linear-gradient(90deg, transparent, #e85a90, transparent);
+    }
+    .gold-rule span { color: #e85a90; }
+
+    .cta-btn {
+      background: linear-gradient(135deg, #f472a6 0%, #e04d88 100%);
+      border: 1px solid rgba(255, 255, 255, 0.75);
+      color: #ffffff;
+      box-shadow: 0 10px 26px rgba(224, 77, 136, 0.32), inset 0 1px 0 rgba(255, 255, 255, 0.45);
+      animation: ctaGlowPink 3.6s ease-in-out infinite;
+    }
+    .cta-btn:hover {
+      border-color: #ffffff;
+      box-shadow: 0 14px 34px rgba(224, 77, 136, 0.44), inset 0 1px 0 rgba(255, 255, 255, 0.65);
+    }
+    @keyframes ctaGlowPink {
+      0%, 100% { box-shadow: 0 10px 24px rgba(224, 77, 136, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.45); }
+      50% { box-shadow: 0 14px 36px rgba(224, 77, 136, 0.46), inset 0 1px 0 rgba(255, 255, 255, 0.65); }
+    }
+
+    /* Envelope (#cover) — Soft Blush & Pearl White */
+    .envelope-wrapper { filter: drop-shadow(0 24px 36px rgba(196, 82, 128, 0.22)); }
+    .env-glow { background: radial-gradient(circle, rgba(244, 134, 178, 0.38) 0%, transparent 70%); }
+    .envelope-back {
+      background: linear-gradient(155deg, #ffdce9 0%, #ffc4da 100%);
+      border-color: rgba(232, 90, 144, 0.35);
+    }
+    .envelope-letter {
+      background: linear-gradient(180deg, #ffffff 0%, #fff4f8 100%);
+      border-color: rgba(232, 90, 144, 0.35);
+      box-shadow: 0 8px 20px rgba(196, 82, 128, 0.14);
+    }
+    .env-letter-monogram { color: #d43f79; }
+    .env-letter-title { color: #3d1d2d; }
+    .env-letter-lines span { background: linear-gradient(90deg, transparent, rgba(232, 90, 144, 0.38), transparent); }
+    .env-left { background: linear-gradient(115deg, #ffffff 0%, #ffe6f0 100%); }
+    .env-right { background: linear-gradient(245deg, #ffffff 0%, #ffe6f0 100%); }
+    .env-bottom { background: linear-gradient(180deg, #fff6f9 0%, #ffd9e8 100%); border-bottom-color: rgba(232, 90, 144, 0.3); }
+    .env-bottom-stroke path { stroke: rgba(232, 90, 144, 0.34); }
+    .flap-face { background: linear-gradient(180deg, #ffd4e5 0%, #fff4f8 100%); border-top-color: rgba(232, 90, 144, 0.45); }
+    .flap-edge path { stroke: rgba(232, 90, 144, 0.45); }
+    .wax-seal {
+      background: radial-gradient(circle at 32% 28%, #ff9fc2 0%, #e85a90 46%, #b82c64 100%);
+      border-color: rgba(255, 255, 255, 0.72);
+      box-shadow: 0 6px 20px rgba(184, 44, 100, 0.38), 0 0 24px rgba(242, 138, 178, 0.5), inset 0 2px 4px rgba(255, 255, 255, 0.55);
+    }
+    .wax-seal-inner {
+      border-color: rgba(255, 255, 255, 0.55);
+      color: #ffffff;
+      text-shadow: 0 1px 2px rgba(122, 22, 62, 0.45);
+    }
+
+    /* Instagram Card (#home) — Clean White & Rose */
+    .ig-card {
+      background: linear-gradient(165deg, #ffffff 0%, #fff6fa 100%);
+      border: 1px solid rgba(232, 90, 144, 0.28);
+      box-shadow: 0 24px 56px rgba(196, 82, 128, 0.18), inset 0 1px 0 #ffffff;
+    }
+    .ig-shimmer {
+      background: linear-gradient(118deg, transparent 38%, rgba(255, 255, 255, 0.55) 50%, transparent 62%);
+    }
+    .ig-avatar { background: linear-gradient(135deg, #ffbdd5, #e85a90, #f48bb4); }
+    .ig-avatar-inner { background: #fff0f5; color: #d43f79; }
+    .ig-handle { color: #3d1d2d; }
+    .ig-verified { color: #e85a90; }
+    .ig-location { color: #8c5a70; }
+    .ig-date-pill { color: #d43f79; border-color: rgba(232, 90, 144, 0.3); background: rgba(255, 214, 230, 0.45); }
+    .ig-carousel {
+      background: radial-gradient(circle at 50% 35%, #fff5f9 0%, #ffe0ec 100%);
+      border-color: rgba(232, 90, 144, 0.22);
+    }
+    .ig-carousel-btn {
+      background: rgba(255, 255, 255, 0.86);
+      border-color: rgba(232, 90, 144, 0.35);
+      color: #d43f79;
+    }
+    .ig-carousel-btn:hover { background: #ffffff; border-color: #e85a90; }
+    .ig-dot { background: rgba(232, 90, 144, 0.28); }
+    .ig-dot.active { background: #e85a90; box-shadow: 0 0 8px rgba(232, 90, 144, 0.45); }
+    .ig-actions { color: #e85a90; }
+    .ig-actions svg[fill*="244,208,111"] { fill: #f26ca0; }
+    .ig-caption { color: #4b2839; }
+    .ig-caption strong { color: #d43f79; }
+    .ig-caption-quote { color: #3d1d2d; }
+    .ig-hashtags { color: #d45b8b; }
+
+    .local-frame-placeholder {
+      background: linear-gradient(155deg, #fff9fb 0%, #ffe6f0 100%);
+      color: #8b546c;
+    }
+    .local-frame-placeholder svg { color: #e85a90; }
+    .local-frame-label { color: #4a2335; }
+    .local-frame-path {
+      color: #c93d74;
+      background: rgba(255, 255, 255, 0.78);
+      border-color: rgba(232, 90, 144, 0.38);
+    }
+
+    /* Clean Normal Letter Stationery (#letter) — Pure White & Blush Pink */
+    .stationery {
+      width: min(680px, 94vw);
+      background: linear-gradient(180deg, #ffffff 0%, #fff6fa 100%) !important;
+      background-image: linear-gradient(180deg, #ffffff 0%, #fff6fa 100%) !important;
+      color: #3d1d2d !important;
+      border-radius: 16px !important;
+      border: 1px solid rgba(232, 90, 144, 0.3) !important;
+      box-shadow: 0 24px 60px rgba(196, 82, 128, 0.16), inset 0 1px 0 #ffffff !important;
+      padding: clamp(1.85rem, 4.5vw, 3.2rem) clamp(1.4rem, 4.5vw, 3.1rem) !important;
+      transform-origin: top center;
+    }
+    .stationery::before {
+      inset: 11px !important;
+      border: 1px solid rgba(232, 90, 144, 0.28) !important;
+      border-radius: 11px !important;
+    }
+    .stationery::after { display: none !important; }
+    .corner-orn { border-color: #e85a90 !important; opacity: 0.75 !important; width: 18px !important; height: 18px !important; }
+    .corner-orn::before { display: none !important; }
+    .letter-date {
+      font-family: var(--font-sans) !important;
+      color: #d43f79 !important;
+      letter-spacing: 0.22em !important;
+      font-size: 0.68rem !important;
+    }
+    .letter-heading-rule { color: #e85a90 !important; width: 120px !important; }
+    .letter-heading-rule::before,
+    .letter-heading-rule::after { background: linear-gradient(90deg, transparent, rgba(232, 90, 144, 0.55), transparent) !important; }
+    .letter-greeting {
+      font-family: var(--font-display) !important;
+      color: #3d1d2d !important;
+      text-shadow: none !important;
+      font-weight: 600 !important;
+    }
+    .letter-para {
+      font-family: var(--font-display) !important;
+      color: #4f2a3c !important;
+      font-weight: 500 !important;
+      line-height: 1.66 !important;
+    }
+    .letter-body .letter-para:first-child::first-letter {
+      all: unset !important;
+    }
+    .letter-signature-wrap {
+      border-top-color: rgba(232, 90, 144, 0.24) !important;
+    }
+    .letter-closing {
+      font-family: var(--font-display) !important;
+      color: #845068 !important;
+    }
+    .letter-sign {
+      font-family: var(--font-display) !important;
+      color: #c93d74 !important;
+      letter-spacing: 0.02em !important;
+      font-size: clamp(1.75rem, 3vw, 2.2rem) !important;
+    }
+
+    /* Polaroids (#letter & #wishes) */
+    .polaroid-frame,
+    #page-letter .polaroid-frame {
+      background: linear-gradient(165deg, #ffffff 0%, #fff4f8 100%) !important;
+      border: 1px solid rgba(232, 90, 144, 0.32) !important;
+      box-shadow: 0 16px 34px rgba(196, 82, 128, 0.16) !important;
+    }
+    #page-letter .polaroid-media img { filter: none !important; }
+    .polaroid-caption,
+    #page-letter .polaroid-caption {
+      font-family: var(--font-display) !important;
+      color: #4d2538 !important;
+    }
+
+    /* Memories Timeline (#memories) */
+    .timeline-spine {
+      background: linear-gradient(180deg, rgba(232, 90, 144, 0.15) 0%, #f28ab2 20%, #e85a90 80%, rgba(232, 90, 144, 0.15) 100%);
+      box-shadow: 0 0 12px rgba(232, 90, 144, 0.35);
+    }
+    .timeline-bead {
+      background: #fff9cc !important;
+      box-shadow: 0 0 16px 5px rgba(255, 200, 44, 0.88), 0 0 32px 8px rgba(245, 174, 24, 0.45) !important;
+    }
+    .memory-dot {
+      background: radial-gradient(circle, #ffffff 0%, #e85a90 72%);
+      box-shadow: 0 0 14px rgba(232, 90, 144, 0.6), 0 0 0 4px #fff4f8;
+    }
+    .memory-card {
+      background: linear-gradient(155deg, rgba(255, 255, 255, 0.94) 0%, rgba(255, 245, 249, 0.96) 100%);
+      border: 1px solid rgba(232, 90, 144, 0.28);
+      box-shadow: 0 16px 36px rgba(196, 82, 128, 0.14);
+    }
+    .memory-card:hover { border-color: #e85a90; }
+    .memory-media { border-color: rgba(232, 90, 144, 0.24); background: #fff0f5; }
+    .memory-tag { color: #d43f79; }
+    .memory-title { color: #3d1d2d; }
+    .memory-text { color: #74475b; }
+
+    /* Flip Cards (#appreciation) */
+    .flip-front {
+      background: linear-gradient(155deg, #ffffff 0%, #ffeef5 100%);
+      border: 1px solid rgba(232, 90, 144, 0.32);
+      box-shadow: 0 18px 40px rgba(196, 82, 128, 0.15);
+    }
+    .flip-front::before { border-color: rgba(232, 90, 144, 0.2); }
+    .flip-icon { color: #e85a90; filter: drop-shadow(0 0 10px rgba(232, 90, 144, 0.3)); }
+    .flip-title { color: #3d1d2d; }
+    .flip-tap-hint { color: #d43f79; }
+    .flip-back {
+      background: linear-gradient(160deg, #ff7eb3 0%, #e85a90 100%);
+      border: 1px solid rgba(255, 255, 255, 0.65);
+      color: #ffffff;
+      box-shadow: 0 18px 40px rgba(196, 82, 128, 0.26);
+    }
+    .flip-card-media { border-color: rgba(255, 255, 255, 0.8); background: #fff0f5; }
+    .flip-back-title { color: #ffffff; }
+    .flip-back-text { color: rgba(255, 255, 255, 0.96); }
+
+    /* Harmonious pastel accents across flip cards (#appreciation) */
+    #flip-cards-grid .flip-card:nth-child(1) .flip-front { background: linear-gradient(155deg, #ffffff 0%, #ffe8f2 100%); border-color: rgba(236, 72, 153, 0.34); }
+    #flip-cards-grid .flip-card:nth-child(1) .flip-back  { background: linear-gradient(145deg, #f472b6 0%, #db2777 100%); }
+
+    #flip-cards-grid .flip-card:nth-child(2) .flip-front { background: linear-gradient(155deg, #ffffff 0%, #f1e8ff 100%); border-color: rgba(168, 85, 247, 0.34); }
+    #flip-cards-grid .flip-card:nth-child(2) .flip-back  { background: linear-gradient(145deg, #c084fc 0%, #9333ea 100%); }
+
+    #flip-cards-grid .flip-card:nth-child(3) .flip-front { background: linear-gradient(155deg, #ffffff 0%, #fff0e2 100%); border-color: rgba(249, 115, 22, 0.32); }
+    #flip-cards-grid .flip-card:nth-child(3) .flip-back  { background: linear-gradient(145deg, #fb923c 0%, #ec4899 100%); }
+
+    #flip-cards-grid .flip-card:nth-child(4) .flip-front { background: linear-gradient(155deg, #ffffff 0%, #e8f4ff 100%); border-color: rgba(56, 189, 248, 0.34); }
+    #flip-cards-grid .flip-card:nth-child(4) .flip-back  { background: linear-gradient(145deg, #60a5fa 0%, #a855f7 100%); }
+
+    /* Subtle accent borders across memory cards (#memories) */
+    #memories-timeline .memory-item:nth-child(3) .memory-card { border-color: rgba(236, 72, 153, 0.34); background: linear-gradient(155deg, rgba(255,255,255,0.95) 0%, rgba(255,238,246,0.95) 100%); }
+    #memories-timeline .memory-item:nth-child(4) .memory-card { border-color: rgba(168, 85, 247, 0.34); background: linear-gradient(155deg, rgba(255,255,255,0.95) 0%, rgba(244,236,255,0.95) 100%); }
+    #memories-timeline .memory-item:nth-child(5) .memory-card { border-color: rgba(245, 158, 11, 0.36); background: linear-gradient(155deg, rgba(255,255,255,0.95) 0%, rgba(255,244,226,0.95) 100%); }
+    #memories-timeline .memory-item:nth-child(6) .memory-card { border-color: rgba(56, 189, 248, 0.34); background: linear-gradient(155deg, rgba(255,255,255,0.95) 0%, rgba(232,245,255,0.95) 100%); }
+
+    /* Color-tinted wish chips (#wishes) */
+    .wish-chip[data-wish="0"] { border-color: rgba(245, 158, 11, 0.45); color: #b45309; background: rgba(255, 248, 224, 0.88); }
+    .wish-chip[data-wish="1"] { border-color: rgba(249, 115, 22, 0.4); color: #c2410c; background: rgba(255, 240, 226, 0.88); }
+    .wish-chip[data-wish="2"] { border-color: rgba(168, 85, 247, 0.4); color: #7e22ce; background: rgba(245, 236, 255, 0.88); }
+    .wish-chip[data-wish="3"] { border-color: rgba(236, 72, 153, 0.42); color: #be185d; background: rgba(255, 234, 244, 0.88); }
+
+    /* Subtle colorful Polaroid borders */
+    #letter-polaroids .polaroid-frame:nth-child(1) { background: linear-gradient(165deg, #ffffff 0%, #ffeef6 100%) !important; border-color: rgba(236, 72, 153, 0.35) !important; }
+    #letter-polaroids .polaroid-frame:nth-child(2) { background: linear-gradient(165deg, #ffffff 0%, #f3ecff 100%) !important; border-color: rgba(168, 85, 247, 0.35) !important; }
+    #wish-polaroids .polaroid-frame:nth-child(1) { background: linear-gradient(165deg, #ffffff 0%, #fff4dc 100%) !important; border-color: rgba(245, 158, 11, 0.38) !important; }
+    #wish-polaroids .polaroid-frame:nth-child(2) { background: linear-gradient(165deg, #ffffff 0%, #e9f4ff 100%) !important; border-color: rgba(56, 189, 248, 0.36) !important; }
+
+    /* Wish Jar & Lanterns (#wishes) */
+    .jar-stage { filter: drop-shadow(0 20px 32px rgba(196, 82, 128, 0.22)); }
+    .jar-star {
+      border-color: rgba(255, 248, 200, 0.95);
+      background: radial-gradient(circle, #fffdf0 0%, #ffd84d 52%, rgba(245, 174, 24, 0.35) 100%);
+      color: #8a5600;
+      box-shadow: 0 0 24px rgba(255, 198, 40, 0.78), 0 0 42px rgba(255, 224, 102, 0.65);
+    }
+    .jar-star:hover,
+    .jar-star.active {
+      border-color: #ffffff;
+      box-shadow: 0 0 32px rgba(255, 198, 40, 1), 0 0 60px rgba(255, 224, 102, 0.82);
+    }
+    .wish-chip {
+      border-color: rgba(232, 90, 144, 0.32);
+      background: rgba(255, 255, 255, 0.78);
+      color: #b82c64;
+    }
+    .wish-chip:hover,
+    .wish-chip.active {
+      background: linear-gradient(135deg, #f472a6, #e04d88);
+      border-color: #ffffff;
+      color: #ffffff;
+    }
+    .wish-reveal-card {
+      background: linear-gradient(155deg, rgba(255, 255, 255, 0.92) 0%, rgba(255, 243, 248, 0.96) 100%);
+      border: 1px solid rgba(232, 90, 144, 0.3);
+      box-shadow: 0 18px 40px rgba(196, 82, 128, 0.14);
+    }
+    .wish-reveal-title { color: #d43f79; }
+    .wish-reveal-text { color: #542c3e; }
+
+    .sky-lantern { filter: drop-shadow(0 0 20px rgba(245, 184, 46, 0.72)); }
+    .lantern-body {
+      background: radial-gradient(circle at 50% 62%, #fffbe0 0%, #ffd44d 48%, #e59b14 96%);
+      border-color: rgba(255, 245, 190, 0.92);
+    }
+    .lantern-flame { background: #ffffff; box-shadow: 0 0 14px #fff6b8, 0 0 26px #ffc42c; }
+    .lantern-label { color: #9c6200; text-shadow: 0 1px 8px rgba(255, 255, 255, 0.95); font-weight: 600; }
+
+    /* Settings Drawer — Pink & White */
+    #drawer-backdrop { background: rgba(61, 29, 45, 0.35); }
+    #settings-drawer {
+      background: linear-gradient(180deg, #ffffff 0%, #fff2f7 100%);
+      border-left: 1px solid rgba(232, 90, 144, 0.3);
+      box-shadow: -20px 0 50px rgba(196, 82, 128, 0.2);
+      color: #3d1d2d;
+    }
+    .drawer-header,
+    .drawer-footer,
+    .drawer-section { border-color: rgba(232, 90, 144, 0.18); }
+    .drawer-title,
+    .drawer-section-title { color: #d43f79; }
+    .drawer-close { border-color: rgba(232, 90, 144, 0.3); color: #d43f79; }
+    .drawer-close:hover { border-color: #e85a90; background: #fff0f5; }
+    .field label { color: #7a4c61; }
+    .field input[type="text"],
+    .field textarea {
+      background: #ffffff;
+      border-color: rgba(232, 90, 144, 0.28);
+      color: #3d1d2d;
+    }
+    .field input[type="text"]:focus,
+    .field textarea:focus { border-color: #e85a90; }
+    .drawer-btn-secondary {
+      background: #fff0f5;
+      border-color: rgba(232, 90, 144, 0.35);
+      color: #c93d74;
+    }
+    .drawer-btn-secondary:hover { background: #ffe0ec; }
+    .drawer-footer { background: #fff5f9; }
+    .btn-download {
+      background: linear-gradient(135deg, #f472a6 0%, #e04d88 100%);
+      border-color: #ffffff;
+      color: #ffffff;
+      box-shadow: 0 8px 24px rgba(224, 77, 136, 0.32);
+    }
+    .drawer-note { color: #845068; }
+  </style>
+</head>
+<body>
+  <!-- Continuous Background Canvases -->
+  <canvas id="starfield-canvas" aria-hidden="true"></canvas>
+  <div class="ambient-orb orb-1" aria-hidden="true"></div>
+  <div class="ambient-orb orb-2" aria-hidden="true"></div>
+  <div class="ambient-orb orb-3" aria-hidden="true"></div>
+  <div class="ambient-orb orb-4" aria-hidden="true"></div>
+  <div id="lantern-layer" aria-hidden="true"></div>
+  <div id="transition-veil" aria-hidden="true"></div>
+  <canvas id="confetti-canvas" aria-hidden="true"></canvas>
+
+  <!-- Minimal Floating Corner Icons ONLY -->
+  <button id="audio-toggle" class="corner-btn" type="button" aria-label="Toggle music box melody" title="Music Box Melody">
+    <svg class="icon-music-off" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M9 18V5l12-2v13"></path>
+      <circle cx="6" cy="18" r="3"></circle>
+      <circle cx="18" cy="16" r="3"></circle>
+    </svg>
+    <span class="eq-bars" aria-hidden="true"><span></span><span></span><span></span></span>
+  </button>
+
+  <button id="settings-toggle" class="corner-btn" type="button" aria-label="Personalize and export" title="Personalize &amp; Export">
+    <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <circle cx="12" cy="12" r="3"></circle>
+      <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c0 .66.39 1.26 1 1.51.16.07.33.1.51.1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+    </svg>
+  </button>
+
+  <!-- Main Hash-Routed Stage -->
+  <main id="app">
+    <!-- PAGE 1: #cover -->
+    <section id="page-cover" class="page" data-route="cover" aria-label="Envelope cover">
+      <div class="page-inner cover-stage">
+        <p class="eyebrow" data-bind="coverEyebrow">New Year's Eve &middot; Midnight Keepsake</p>
+        <h1 class="page-title" data-bind="coverTitle">For Oviya</h1>
+        <p class="page-subtitle" data-bind="coverSubtitle">A New Year 2027 Appreciation Keepsake</p>
+
+        <div class="gold-rule" aria-hidden="true"><span>&#10022;</span></div>
+
+        <div class="envelope-wrapper" id="envelope" role="button" tabindex="0" aria-label="Open envelope">
+          <div class="env-glow" id="env-glow"></div>
+          <div class="envelope-back"></div>
+
+          <div class="envelope-letter" id="env-letter">
+            <div class="env-letter-monogram">2027 &middot; Keepsake</div>
+            <div class="env-letter-title" data-bind="coverLetterPeek">Dearest Oviya,</div>
+            <div class="env-letter-lines">
+              <span></span>
+              <span></span>
+              <span></span>
+              <span></span>
+            </div>
+          </div>
+
+          <div class="envelope-pocket">
+            <div class="env-left"></div>
+            <div class="env-right"></div>
+            <div class="env-bottom"></div>
+          </div>
+
+          <svg class="env-bottom-stroke" viewBox="0 0 370 245" preserveAspectRatio="none" aria-hidden="true">
+            <path d="M0 245 L185 110 L370 245" fill="none" stroke="rgba(244,208,111,0.34)" stroke-width="1.2" />
+          </svg>
+
+          <div class="envelope-flap" id="env-flap">
+            <div class="flap-face"></div>
+            <svg class="flap-edge" viewBox="0 0 370 142" preserveAspectRatio="none" aria-hidden="true">
+              <path d="M0 0 L185 142 L370 0" fill="none" stroke="rgba(244,208,111,0.52)" stroke-width="1.3" />
+            </svg>
+          </div>
+
+          <div class="wax-seal" id="wax-seal">
+            <div class="wax-seal-inner" id="seal-initial">O</div>
+          </div>
+        </div>
+
+        <div class="btn-wrap">
+          <button id="btn-open-envelope" class="cta-btn" type="button">
+            <span>Open Your Envelope</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path>
+            </svg>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- PAGE 2: #home -->
+    <section id="page-home" class="page" data-route="home" aria-label="Portrait">
+      <div class="page-inner">
+        <p class="eyebrow">Chapter I &middot; Happy New Year 2027</p>
+        <h2 class="page-title" data-bind="homeHeading">Always My First Thought</h2>
+
+        <div class="ig-tilt-stage">
+          <div class="ig-float-wrap" id="ig-float-wrap">
+          <article class="ig-card" id="ig-card">
+            <div class="ig-shimmer" id="ig-shimmer" aria-hidden="true"></div>
+
+            <div class="ig-header">
+              <div class="ig-profile">
+                <div class="ig-avatar">
+                  <div class="ig-avatar-inner" id="ig-avatar-inner">O</div>
+                </div>
+                <div class="ig-meta">
+                  <div class="ig-handle-row">
+                    <span class="ig-handle" data-bind="igHandle">oviya.forever</span>
+                    <svg class="ig-verified" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                      <path d="M12 2l2.4 2.1 3.2-.2 1.2 3 2.8 1.5-.8 3.1.8 3.1-2.8 1.5-1.2 3-3.2-.2L12 22l-2.4-2.1-3.2.2-1.2-3-2.8-1.5.8-3.1-.8-3.1 2.8-1.5 1.2-3 3.2.2L12 2zm-1.1 13.6l5-5-1.4-1.4-3.6 3.6-1.8-1.8-1.4 1.4 3.2 3.2z"/>
+                    </svg>
+                  </div>
+                  <span class="ig-location" data-bind="igLocation">From Aswin &middot; 2027 Edition</span>
+                </div>
+              </div>
+              <span class="ig-date-pill">2027</span>
+            </div>
+
+            <div class="ig-carousel" id="ig-carousel" aria-label="Instagram photo carousel">
+              <div class="ig-slides" id="ig-slides"></div>
+              <button type="button" class="ig-carousel-btn ig-carousel-prev" id="ig-prev-btn" aria-label="Previous photo">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"></polyline></svg>
+              </button>
+              <button type="button" class="ig-carousel-btn ig-carousel-next" id="ig-next-btn" aria-label="Next photo">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg>
+              </button>
+            </div>
+
+            <div class="ig-actions">
+              <div class="ig-actions-left" aria-hidden="true">
+                <svg width="21" height="21" viewBox="0 0 24 24" fill="rgba(244,208,111,0.88)" stroke="currentColor" stroke-width="1.6">
+                  <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
+                </svg>
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7">
+                  <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+                </svg>
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7">
+                  <line x1="22" y1="2" x2="11" y2="13"></line>
+                  <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+                </svg>
+              </div>
+              <div class="ig-dots" id="ig-dots" aria-label="Slide indicators"></div>
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="rgba(244,208,111,0.3)" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
+                <path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"></path>
+              </svg>
+            </div>
+
+            <p class="ig-caption">
+              <strong data-bind="senderLower">aswin</strong>
+              <span class="ig-caption-quote" data-bind="igCaption">"Whenever I see anything about 'bsf', I instantly think of you."</span>
+            </p>
+            <p class="ig-hashtags" data-bind="igHashtags">#HappyNewYear2027 #ForeverBsf #ForOviya</p>
+          </article>
+          </div>
+        </div>
+
+        <div class="btn-wrap">
+          <button class="cta-btn" type="button" data-next="letter">
+            <span>Read My Letter</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path>
+            </svg>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- PAGE 3: #letter -->
+    <section id="page-letter" class="page" data-route="letter" aria-label="Appreciation letter">
+      <div class="page-inner">
+        <p class="eyebrow">Chapter II &middot; A Note From The Heart</p>
+
+        <div class="letter-perspective">
+          <article class="stationery" id="stationery-card">
+            <span class="corner-orn tl" aria-hidden="true"></span>
+            <span class="corner-orn tr" aria-hidden="true"></span>
+            <span class="corner-orn bl" aria-hidden="true"></span>
+            <span class="corner-orn br" aria-hidden="true"></span>
+
+            <header class="letter-crest letter-stagger">
+              <p class="letter-date" data-bind="letterDate">January 1, 2027 &middot; Midnight</p>
+              <div class="letter-heading-rule" aria-hidden="true">&#10022;</div>
+            </header>
+
+            <h2 class="letter-greeting letter-stagger" data-bind="letterGreeting">Dearest Oviya,</h2>
+
+            <div class="letter-body" id="letter-body-container">
+              <!-- Populated from state -->
+            </div>
+
+            <footer class="letter-signature-wrap letter-stagger">
+              <div class="letter-sign-text">
+                <span class="letter-closing" data-bind="letterClosing">With endless gratitude &amp; warmth,</span>
+                <span class="letter-sign" data-bind="senderName">Aswin</span>
+              </div>
+            </footer>
+          </article>
+        </div>
+
+        <div class="polaroid-strip" id="letter-polaroids" aria-label="Letter photo frames"></div>
+
+        <div class="btn-wrap">
+          <button class="cta-btn" type="button" data-next="memories">
+            <span>See Our 2026 Memories</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path>
+            </svg>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- PAGE 4: #memories -->
+    <section id="page-memories" class="page" data-route="memories" aria-label="2026 Core Memories">
+      <div class="page-inner">
+        <p class="eyebrow">Chapter III &middot; Looking Back</p>
+        <h2 class="page-title">2026 Core Memories</h2>
+        <p class="page-subtitle">Four quiet, golden reasons this past year felt lighter, warmer, and truly unforgettable.</p>
+
+        <div class="timeline" id="memories-timeline">
+          <div class="timeline-spine" id="timeline-spine" aria-hidden="true"></div>
+          <div class="timeline-bead" id="timeline-bead" aria-hidden="true" style="position:absolute;left:50%;top:0;width:10px;height:10px;border-radius:50%;transform:translate(-50%,-50%);background:#fff8d6;box-shadow:0 0 18px 4px rgba(244,208,111,0.95),0 0 36px 8px rgba(244,208,111,0.35);pointer-events:none;z-index:2;opacity:0;"></div>
+          <!-- Memory cards injected dynamically -->
+        </div>
+
+        <div class="btn-wrap">
+          <button class="cta-btn" type="button" data-next="appreciation">
+            <span>Why I Appreciate You</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path>
+            </svg>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- PAGE 5: #appreciation -->
+    <section id="page-appreciation" class="page" data-route="appreciation" aria-label="Why I appreciate you">
+      <div class="page-inner">
+        <p class="eyebrow">Chapter IV &middot; Tap To Reveal</p>
+        <h2 class="page-title">Why I Appreciate You</h2>
+        <p class="page-subtitle">Each card holds something rare you bring into my life — tap any card to turn it over.</p>
+
+        <div class="cards-grid" id="flip-cards-grid">
+          <!-- 4 Flip cards injected dynamically -->
+        </div>
+
+        <div class="btn-wrap">
+          <button class="cta-btn" type="button" data-next="wishes">
+            <span>Make a 2027 Wish</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path>
+            </svg>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- PAGE 6: #wishes -->
+    <section id="page-wishes" class="page" data-route="wishes" aria-label="2027 Wish Jar">
+      <div class="page-inner">
+        <p class="eyebrow">Chapter V &middot; Into The New Year</p>
+        <h2 class="page-title">Your 2027 Wish Jar</h2>
+        <p class="page-subtitle">Tap any glowing star in the jar to release a golden lantern into the 2027 sky.</p>
+
+        <div class="wish-layout">
+          <div class="jar-stage" id="wish-jar-stage">
+            <svg class="jar-svg" viewBox="0 0 240 270" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <defs>
+                <linearGradient id="jarGlass" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stop-color="rgba(255,255,255,0.85)" />
+                  <stop offset="45%" stop-color="rgba(255,214,230,0.35)" />
+                  <stop offset="100%" stop-color="rgba(232,90,144,0.2)" />
+                </linearGradient>
+                <linearGradient id="jarLid" x1="0" y1="0" x2="1" y2="0">
+                  <stop offset="0%" stop-color="#d43f79" />
+                  <stop offset="35%" stop-color="#ff9fc2" />
+                  <stop offset="70%" stop-color="#e85a90" />
+                  <stop offset="100%" stop-color="#b82c64" />
+                </linearGradient>
+                <radialGradient id="jarInnerGlow" cx="50%" cy="62%" r="46%">
+                  <stop offset="0%" stop-color="rgba(255,178,210,0.45)" />
+                  <stop offset="100%" stop-color="rgba(255,255,255,0)" />
+                </radialGradient>
+              </defs>
+              <!-- Cork / Gold Lid -->
+              <rect x="74" y="18" width="92" height="22" rx="7" fill="url(#jarLid)" stroke="rgba(255,245,205,0.6)" stroke-width="1" />
+              <rect x="82" y="40" width="76" height="12" rx="3" fill="rgba(244,208,111,0.26)" stroke="rgba(244,208,111,0.55)" stroke-width="1.2" />
+              <!-- Glass Body -->
+              <path d="M82 52 C82 68 42 74 42 108 L42 228 C42 246 58 256 80 256 L160 256 C182 256 198 246 198 228 L198 108 C198 74 158 68 158 52 Z"
+                    fill="url(#jarGlass)" stroke="rgba(232,90,144,0.48)" stroke-width="1.8" />
+              <!-- Inner warm aura -->
+              <ellipse cx="120" cy="176" rx="68" ry="62" fill="url(#jarInnerGlow)" />
+              <!-- Glass highlights -->
+              <path d="M60 112 L60 218" stroke="rgba(255,250,230,0.34)" stroke-width="4" stroke-linecap="round" />
+              <path d="M180 118 L180 176" stroke="rgba(232,90,144,0.28)" stroke-width="2.5" stroke-linecap="round" />
+              <!-- Ribbon bow -->
+              <path d="M80 48 Q120 58 160 48" stroke="#e85a90" stroke-width="2" fill="none" />
+              <!-- Base sheen -->
+              <ellipse cx="120" cy="242" rx="54" ry="6" fill="rgba(232,90,144,0.18)" />
+            </svg>
+
+            <button class="jar-star" type="button" data-wish="0" aria-label="Wish 1: Pure Happiness">&#10022;</button>
+            <button class="jar-star" type="button" data-wish="1" aria-label="Wish 2: Huge Success">&#10023;</button>
+            <button class="jar-star" type="button" data-wish="2" aria-label="Wish 3: Peace of Mind">&#10038;</button>
+            <button class="jar-star" type="button" data-wish="3" aria-label="Wish 4: Best Friend Forever">&#9733;</button>
+          </div>
+
+          <div class="wish-chips" id="wish-chips">
+            <!-- Populated dynamically -->
+          </div>
+
+          <div class="wish-reveal-card" id="wish-reveal-card" aria-live="polite">
+            <h3 class="wish-reveal-title" id="wish-reveal-title">Choose a Star</h3>
+            <p class="wish-reveal-text" id="wish-reveal-text">Each glowing star holds a wish for your 2027. Click one to read it and watch its lantern float upward.</p>
+          </div>
+
+          <div class="polaroid-strip" id="wish-polaroids" aria-label="Wish photo frames"></div>
+        </div>
+
+        <div class="btn-wrap">
+          <button class="cta-btn" type="button" data-next="cover">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M3 12a9 9 0 1 0 3-6.7L3 8"></path><path d="M3 3v5h5"></path>
+            </svg>
+            <span>Replay From the Beginning</span>
+          </button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Settings / Personalize Slide-Over Drawer -->
+  <div id="drawer-backdrop"></div>
+  <aside id="settings-drawer" aria-label="Personalize and export keepsake" aria-hidden="true">
+    <header class="drawer-header">
+      <h2 class="drawer-title">Personalize Keepsake</h2>
+      <button class="drawer-close" id="drawer-close" type="button" aria-label="Close settings">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+          <line x1="18" y1="6" x2="6" y2="18"></line>
+          <line x1="6" y1="6" x2="18" y2="18"></line>
+        </svg>
+      </button>
+    </header>
+
+    <div class="drawer-body" id="drawer-fields">
+      <section class="drawer-section">
+        <h3 class="drawer-section-title">Local Photos Folder</h3>
+        <p style="font-size:0.78rem;line-height:1.5;color:var(--text-muted);">
+          Drop your photos directly into the <code style="color:var(--gold-light);">photos/</code> folder next to <code style="color:var(--gold-light);">index.html</code> (see <code style="color:var(--gold-light);">photos/README.txt</code> for filenames):
+          <br />&bull; <strong>#home:</strong> home-1.jpg, home-2.jpg, home-3.jpg
+          <br />&bull; <strong>#letter:</strong> letter-1.jpg, letter-2.jpg
+          <br />&bull; <strong>#memories:</strong> memory-1.jpg &ndash; memory-4.jpg
+          <br />&bull; <strong>#appreciation:</strong> card-1.jpg &ndash; card-4.jpg
+          <br />&bull; <strong>#wishes:</strong> wish-1.jpg, wish-2.jpg
+        </p>
+      </section>
+
+      <section class="drawer-section">
+        <h3 class="drawer-section-title">Cover &amp; Names</h3>
+        <div class="field"><label for="inp-recipient">Recipient Name</label><input id="inp-recipient" type="text" data-field="recipientName" /></div>
+        <div class="field"><label for="inp-sender">Signed By</label><input id="inp-sender" type="text" data-field="senderName" /></div>
+        <div class="field"><label for="inp-cover-title">Cover Title</label><input id="inp-cover-title" type="text" data-field="coverTitle" /></div>
+        <div class="field"><label for="inp-cover-sub">Cover Subtitle</label><input id="inp-cover-sub" type="text" data-field="coverSubtitle" /></div>
+      </section>
+
+      <section class="drawer-section">
+        <h3 class="drawer-section-title">Portrait Post (#home)</h3>
+        <div class="field"><label for="inp-ig-handle">Handle</label><input id="inp-ig-handle" type="text" data-field="igHandle" /></div>
+        <div class="field"><label for="inp-ig-location">Location / Tagline</label><input id="inp-ig-location" type="text" data-field="igLocation" /></div>
+        <div class="field"><label for="inp-ig-caption">Caption</label><textarea id="inp-ig-caption" rows="2" data-field="igCaption"></textarea></div>
+      </section>
+
+      <section class="drawer-section">
+        <h3 class="drawer-section-title">Appreciation Letter (#letter)</h3>
+        <div class="field"><label for="inp-letter-date">Date Line</label><input id="inp-letter-date" type="text" data-field="letterDate" /></div>
+        <div class="field"><label for="inp-letter-greeting">Greeting</label><input id="inp-letter-greeting" type="text" data-field="letterGreeting" /></div>
+        <div class="field"><label for="inp-letter-body">Letter Paragraphs (blank line between paragraphs)</label><textarea id="inp-letter-body" rows="8"></textarea></div>
+        <div class="field"><label for="inp-letter-closing">Closing Line</label><input id="inp-letter-closing" type="text" data-field="letterClosing" /></div>
+      </section>
+
+      <section class="drawer-section" id="drawer-memories-section">
+        <h3 class="drawer-section-title">2026 Memories (#memories)</h3>
+        <!-- Generated dynamically -->
+      </section>
+
+      <section class="drawer-section" id="drawer-cards-section">
+        <h3 class="drawer-section-title">Flip Cards (#appreciation)</h3>
+        <!-- Generated dynamically -->
+      </section>
+
+      <section class="drawer-section" id="drawer-wishes-section">
+        <h3 class="drawer-section-title">2027 Wishes (#wishes)</h3>
+        <!-- Generated dynamically -->
+      </section>
+
+      <div style="display:flex; justify-content:center; padding-top:0.25rem;">
+        <button type="button" class="drawer-btn-secondary" id="reset-defaults-btn">Reset to Default Text</button>
+      </div>
+    </div>
+
+    <footer class="drawer-footer">
+      <button type="button" class="btn-download" id="download-html-btn">Download Ready-to-Share HTML</button>
+      <p class="drawer-note">Saves your edited text directly into one standalone HTML file referencing your local <code>photos/</code> folder.</p>
+    </footer>
+  </aside>
+
+  <!-- Embedded Personalization State (updated automatically on Export) -->
+  <script id="keepsake-data" type="application/json">
+  {
+    "recipientName": "Oviya",
+    "senderName": "Aswin",
+    "coverEyebrow": "New Year's Eve · Midnight Keepsake",
+    "coverTitle": "For Oviya",
+    "coverSubtitle": "A New Year 2027 Appreciation Keepsake",
+    "homeHeading": "Always My First Thought",
+    "igHandle": "oviya.forever",
+    "igLocation": "From Aswin · 2027 Edition",
+    "igCaption": "\"Whenever I see anything about 'bsf', I instantly think of you.\"",
+    "igHashtags": "#HappyNewYear2027 #ForeverBsf #ForOviya",
+    "letterDate": "January 1, 2027 · Midnight",
+    "letterGreeting": "Dearest Oviya,",
+    "letterParagraphs": [
+      "As 2026 quietly turns into 2027, the very first thing I wanted to do was pause and thank you properly. So many people pass through a year, yet very few become the warmth that holds it together — and you have been exactly that for me.",
+      "Honestly, you care for me like a mother would. Always checking in, always looking out for me, always making sure I have eaten and that I am doing okay. You feed me with so much love and quiet kindness, and you somehow know what I need even before I say a word.",
+      "What makes you truly irreplaceable is how you balance that softness with honesty. You are strict with me when I need to be grounded, supportive whenever I doubt myself, and deeply protective of my peace. With you, I never have to pretend — I feel completely safe, understood, and totally comfortable being myself.",
+      "Whenever I see anything about a best friend, I instantly smile and think of you. Thank you for every moment we shared in 2026, for your endless care, and for simply being who you are. I am so lucky to walk into 2027 with you in my corner."
+    ],
+    "letterClosing": "With endless gratitude & warmth,",
+    "memories": [
+      {
+        "tag": "Memory 01",
+        "title": "The Way You Feed & Care for Me",
+        "text": "The quiet kindness of making sure I never skip a meal, always looking after the smallest details like nobody else does."
+      },
+      {
+        "tag": "Memory 02",
+        "title": "Strict Yet Supportive",
+        "text": "Calling me out gently when I needed discipline, while never once letting me forget that you are standing right behind me."
+      },
+      {
+        "tag": "Memory 03",
+        "title": "Total Comfort",
+        "text": "Those effortless conversations where silence feels peaceful, laughter comes naturally, and I can just be completely myself."
+      },
+      {
+        "tag": "Memory 04",
+        "title": "Every \"BSF\" Moment",
+        "text": "Every reel, quote, or joke about best friends that popped up in 2026 — because my mind went straight to you every single time."
+      }
+    ],
+    "cards": [
+      {
+        "icon": "✦",
+        "title": "Motherly Warmth",
+        "text": "You bring a rare, gentle shelter into my life — always checking in, caring deeply, and making hard days feel lighter."
+      },
+      {
+        "icon": "✧",
+        "title": "Honest Strictness",
+        "text": "You never tell me just what I want to hear. You guide me with honesty and firmness because you genuinely want the best for me."
+      },
+      {
+        "icon": "❋",
+        "title": "Feeding & Comforting Love",
+        "text": "From making sure I eat well to creating a space of total comfort, your care always feels steady, real, and home-like."
+      },
+      {
+        "icon": "★",
+        "title": "Forever Best Friend Energy",
+        "text": "No matter how busy life gets, you remain the exact person I think of whenever someone says 'best friend'."
+      }
+    ],
+    "wishes": [
+      {
+        "label": "Pure Happiness",
+        "title": "Pure, Unhurried Happiness",
+        "text": "May 2027 fill your days with genuine laughter, warm mornings, and the kind of happiness that stays quietly in your heart."
+      },
+      {
+        "label": "Huge Success",
+        "title": "Huge & Well-Earned Success",
+        "text": "May every dream you are working toward unfold beautifully this year, opening doors worthy of your effort and kindness."
+      },
+      {
+        "label": "Peace of Mind",
+        "title": "Deep Peace of Mind",
+        "text": "May you feel rested, protected, and light — surrounded by calm energy and people who care for you the way you care for others."
+      },
+      {
+        "label": "Best Friend Forever",
+        "title": "Staying My Best Friend Forever",
+        "text": "My favourite wish for 2027 and every year after: that we keep laughing, caring, checking in, and staying best friends forever."
+      }
+    ],
+    "photos": {
+      "home": [
+        { "src": "photos/home-1.jpg", "caption": "My favourite frame" },
+        { "src": "photos/home-2.jpg", "caption": "Always smiling" },
+        { "src": "photos/home-3.jpg", "caption": "Forever bsf" }
+      ],
+      "letter": [
+        { "src": "photos/letter-1.jpg", "caption": "Always by my side" },
+        { "src": "photos/letter-2.jpg", "caption": "Gratitude & warmth" }
+      ],
+      "memories": [
+        "photos/memory-1.jpg",
+        "photos/memory-2.jpg",
+        "photos/memory-3.jpg",
+        "photos/memory-4.jpg"
+      ],
+      "cards": [
+        "photos/card-1.jpg",
+        "photos/card-2.jpg",
+        "photos/card-3.jpg",
+        "photos/card-4.jpg"
+      ],
+      "wishes": [
+        { "src": "photos/wish-1.jpg", "caption": "Here's to 2027" },
+        { "src": "photos/wish-2.jpg", "caption": "Forever & always" }
+      ]
+    }
+  }
+  </script>
+
+  <script>
+    (function () {
+      'use strict';
+
+      const ROUTES = ['cover', 'home', 'letter', 'memories', 'appreciation', 'wishes'];
+      const hasGSAP = typeof window.gsap !== 'undefined';
+
+      const DEFAULT_DATA = JSON.parse(document.getElementById('keepsake-data').textContent);
+      let state = JSON.parse(JSON.stringify(DEFAULT_DATA));
+
+      let currentRoute = null;
+      let isTransitioning = false;
+      let envelopeOpening = false;
+      let envFloatTween = null;
+      let wishStarTweens = [];
+      let pageAmbientTweens = [];
+      let ambientLanternTimer = null;
+
+      const $ = (sel, ctx = document) => ctx.querySelector(sel);
+      const $$ = (sel, ctx = document) => Array.from(ctx.querySelectorAll(sel));
+
+      /* ---------------------------------------------------------
+         1. Twinkling Starfield Canvas
+         --------------------------------------------------------- */
+      function initStarfield() {
+        const canvas = $('#starfield-canvas');
+        const ctx = canvas.getContext('2d');
+        let stars = [];
+        let motes = [];
+        let width = 0;
+        let height = 0;
+        let shootingStar = null;
+
+        function resize() {
+          const dpr = Math.min(window.devicePixelRatio || 1, 2);
+          width = window.innerWidth;
+          height = window.innerHeight;
+          canvas.width = Math.floor(width * dpr);
+          canvas.height = Math.floor(height * dpr);
+          ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+          const count = Math.min(180, Math.max(80, Math.floor((width * height) / 8600)));
+          stars = Array.from({ length: count }, () => ({
+            x: Math.random() * width,
+            y: Math.random() * height,
+            r: Math.random() * 1.5 + 0.35,
+            baseAlpha: Math.random() * 0.55 + 0.2,
+            phase: Math.random() * Math.PI * 2,
+            speed: Math.random() * 0.02 + 0.007,
+            driftY: -(0.04 + Math.random() * 0.1),
+            warm: Math.random() > 0.42
+          }));
+          motes = Array.from({ length: 30 }, () => ({
+            x: Math.random() * width,
+            y: Math.random() * height,
+            r: Math.random() * 2.4 + 1.1,
+            speedY: -(0.28 + Math.random() * 0.55),
+            swayAmp: 0.45 + Math.random() * 0.85,
+            swayFreq: 0.008 + Math.random() * 0.015,
+            phase: Math.random() * Math.PI * 2,
+            alpha: 0.18 + Math.random() * 0.38
+          }));
+        }
+
+        function maybeSpawnShootingStar() {
+          if (shootingStar || Math.random() > 0.0038) return;
+          shootingStar = {
+            x: Math.random() * width * 0.8,
+            y: Math.random() * height * 0.35,
+            vx: 6.5 + Math.random() * 4,
+            vy: 2.2 + Math.random() * 1.8,
+            life: 1
+          };
+        }
+
+        function draw() {
+          ctx.clearRect(0, 0, width, height);
+
+          for (let i = 0; i < stars.length; i++) {
+            const s = stars[i];
+            s.phase += s.speed;
+            s.y += s.driftY;
+            if (s.y < -4) {
+              s.y = height + 4;
+              s.x = Math.random() * width;
+            }
+            const alpha = Math.max(0.08, s.baseAlpha + Math.sin(s.phase) * 0.32);
+            ctx.beginPath();
+            ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+            ctx.fillStyle = s.warm
+              ? `rgba(245, 184, 46, ${Math.min(1, alpha + 0.12)})`
+              : `rgba(255, 232, 128, ${Math.min(1, alpha + 0.18)})`;
+            ctx.fill();
+          }
+
+          // Flowing golden stardust motes rising gently
+          for (let i = 0; i < motes.length; i++) {
+            const m = motes[i];
+            m.phase += m.swayFreq;
+            m.y += m.speedY;
+            m.x += Math.sin(m.phase) * m.swayAmp;
+            if (m.y < -12) {
+              m.y = height + 12;
+              m.x = Math.random() * width;
+            }
+            const pulse = 0.65 + Math.sin(m.phase * 1.7) * 0.35;
+            const g = ctx.createRadialGradient(m.x, m.y, 0, m.x, m.y, m.r * 3.2);
+            g.addColorStop(0, `rgba(255, 250, 210, ${Math.min(1, m.alpha * pulse * 1.25)})`);
+            g.addColorStop(0.45, `rgba(255, 204, 64, ${m.alpha * pulse * 0.72})`);
+            g.addColorStop(1, 'rgba(245, 174, 24, 0)');
+            ctx.beginPath();
+            ctx.arc(m.x, m.y, m.r * 3.2, 0, Math.PI * 2);
+            ctx.fillStyle = g;
+            ctx.fill();
+          }
+
+          maybeSpawnShootingStar();
+          if (shootingStar) {
+            const st = shootingStar;
+            const grad = ctx.createLinearGradient(st.x, st.y, st.x - st.vx * 16, st.y - st.vy * 16);
+            grad.addColorStop(0, `rgba(245, 184, 46, ${st.life * 0.92})`);
+            grad.addColorStop(1, 'rgba(255, 240, 160, 0)');
+            ctx.beginPath();
+            ctx.moveTo(st.x, st.y);
+            ctx.lineTo(st.x - st.vx * 16, st.y - st.vy * 16);
+            ctx.strokeStyle = grad;
+            ctx.lineWidth = 1.6;
+            ctx.stroke();
+
+            st.x += st.vx;
+            st.y += st.vy;
+            st.life -= 0.018;
+            if (st.life <= 0) shootingStar = null;
+          }
+
+          requestAnimationFrame(draw);
+        }
+
+        window.addEventListener('resize', resize);
+        resize();
+        draw();
+      }
+
+      /* ---------------------------------------------------------
+         2. Golden Confetti Burst Canvas
+         --------------------------------------------------------- */
+      const confettiCanvas = $('#confetti-canvas');
+      const confettiCtx = confettiCanvas.getContext('2d');
+      let confettiParticles = [];
+      let confettiRunning = false;
+
+      function sizeConfetti() {
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        confettiCanvas.width = Math.floor(window.innerWidth * dpr);
+        confettiCanvas.height = Math.floor(window.innerHeight * dpr);
+        confettiCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      }
+
+      function launchConfettiBurst() {
+        sizeConfetti();
+        const cx = window.innerWidth / 2;
+        const cy = window.innerHeight * 0.46;
+        const colors = ['#ffd84d', '#f5b82e', '#fff2a6', '#ffffff', '#ffcb3d', '#e8a214'];
+
+        for (let i = 0; i < 120; i++) {
+          const angle = Math.random() * Math.PI * 2;
+          const speed = 3.2 + Math.random() * 10.5;
+          confettiParticles.push({
+            x: cx,
+            y: cy,
+            vx: Math.cos(angle) * speed,
+            vy: Math.sin(angle) * speed - 4.2,
+            w: 4 + Math.random() * 6,
+            h: 3 + Math.random() * 5,
+            rot: Math.random() * 360,
+            vRot: (Math.random() - 0.5) * 14,
+            color: colors[i % colors.length],
+            alpha: 1,
+            gravity: 0.17 + Math.random() * 0.08,
+            drag: 0.985,
+            shape: Math.random() > 0.3 ? 'rect' : 'circle'
+          });
+        }
+
+        if (!confettiRunning) {
+          confettiRunning = true;
+          requestAnimationFrame(stepConfetti);
+        }
+      }
+
+      function stepConfetti() {
+        confettiCtx.clearRect(0, 0, window.innerWidth, window.innerHeight);
+        for (let i = confettiParticles.length - 1; i >= 0; i--) {
+          const p = confettiParticles[i];
+          p.vx *= p.drag;
+          p.vy = p.vy * p.drag + p.gravity;
+          p.x += p.vx;
+          p.y += p.vy;
+          p.rot += p.vRot;
+          p.alpha -= 0.011;
+
+          if (p.alpha <= 0 || p.y > window.innerHeight + 30) {
+            confettiParticles.splice(i, 1);
+            continue;
+          }
+
+          confettiCtx.save();
+          confettiCtx.globalAlpha = p.alpha;
+          confettiCtx.translate(p.x, p.y);
+          confettiCtx.rotate((p.rot * Math.PI) / 180);
+          confettiCtx.fillStyle = p.color;
+          if (p.shape === 'rect') {
+            confettiCtx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+          } else {
+            confettiCtx.beginPath();
+            confettiCtx.arc(0, 0, p.w * 0.42, 0, Math.PI * 2);
+            confettiCtx.fill();
+          }
+          confettiCtx.restore();
+        }
+
+        if (confettiParticles.length > 0) {
+          requestAnimationFrame(stepConfetti);
+        } else {
+          confettiRunning = false;
+        }
+      }
+
+      window.addEventListener('resize', sizeConfetti);
+
+      /* ---------------------------------------------------------
+         3. Web Audio API Music-Box Melody
+         --------------------------------------------------------- */
+      const musicBox = (function () {
+        let ctx = null;
+        let masterGain = null;
+        let timerId = null;
+        let isPlaying = false;
+        let noteIdx = 0;
+
+        // Warm gentle pentatonic celesta phrase (C major 9 / Auld Lang Syne vibe)
+        const melody = [
+          261.63, 329.63, 392.00, 523.25, 493.88, 392.00, 329.63, 293.66,
+          329.63, 392.00, 440.00, 523.25, 587.33, 523.25, 440.00, 392.00,
+          329.63, 392.00, 523.25, 659.25, 587.33, 523.25, 440.00, 392.00,
+          329.63, 293.66, 329.63, 392.00, 261.63, 0, 0, 0
+        ];
+
+        function playTone(freq) {
+          if (!ctx || !masterGain || freq === 0) return;
+          const now = ctx.currentTime;
+
+          const osc = ctx.createOscillator();
+          const overtone = ctx.createOscillator();
+          const env = ctx.createGain();
+
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(freq, now);
+
+          overtone.type = 'triangle';
+          overtone.frequency.setValueAtTime(freq * 2, now);
+
+          const overGain = ctx.createGain();
+          overGain.gain.setValueAtTime(0.18, now);
+
+          env.gain.setValueAtTime(0.0001, now);
+          env.gain.exponentialRampToValueAtTime(0.22, now + 0.02);
+          env.gain.exponentialRampToValueAtTime(0.0001, now + 1.85);
+
+          osc.connect(env);
+          overtone.connect(overGain);
+          overGain.connect(env);
+          env.connect(masterGain);
+
+          osc.start(now);
+          overtone.start(now);
+          osc.stop(now + 1.9);
+          overtone.stop(now + 1.9);
+        }
+
+        function toggle() {
+          const btn = $('#audio-toggle');
+          if (!isPlaying) {
+            const AudioCtx = window.AudioContext || window.webkitAudioContext;
+            if (!AudioCtx) return;
+            if (!ctx) {
+              ctx = new AudioCtx();
+              masterGain = ctx.createGain();
+              masterGain.gain.setValueAtTime(0.001, ctx.currentTime);
+              masterGain.connect(ctx.destination);
+            }
+            if (ctx.state === 'suspended') ctx.resume();
+            masterGain.gain.cancelScheduledValues(ctx.currentTime);
+            masterGain.gain.exponentialRampToValueAtTime(0.32, ctx.currentTime + 0.35);
+
+            isPlaying = true;
+            btn.classList.add('playing');
+            playTone(melody[noteIdx % melody.length]);
+            noteIdx++;
+            timerId = setInterval(() => {
+              playTone(melody[noteIdx % melody.length]);
+              noteIdx++;
+            }, 560);
+          } else {
+            isPlaying = false;
+            btn.classList.remove('playing');
+            if (timerId) {
+              clearInterval(timerId);
+              timerId = null;
+            }
+            if (ctx && masterGain) {
+              masterGain.gain.cancelScheduledValues(ctx.currentTime);
+              masterGain.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime + 0.25);
+            }
+          }
+        }
+
+        return { toggle };
+      })();
+
+      $('#audio-toggle').addEventListener('click', () => musicBox.toggle());
+
+      /* ---------------------------------------------------------
+         4. Data Rendering & Photo Handling
+         --------------------------------------------------------- */
+      function escapeHTML(str) {
+        return String(str)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;');
+      }
+
+      let igCurrentSlide = 0;
+
+      function createLocalFrameHTML(src, caption, compact) {
+        const safeSrc = escapeHTML(src || '');
+        const safeCap = escapeHTML(caption || 'Add photo');
+        const iconSize = compact ? 20 : 28;
+        return `
+          <img src="${safeSrc}" alt="${safeCap}" loading="lazy"
+               onerror="this.style.display='none'; if(this.nextElementSibling) this.nextElementSibling.style.display='flex';" />
+          <div class="local-frame-placeholder" style="display:none;">
+            <svg width="${iconSize}" height="${iconSize}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="3" y="3" width="18" height="18" rx="4"></rect>
+              <circle cx="8.5" cy="8.5" r="1.5"></circle>
+              <path d="m21 15-5-5L5 21"></path>
+            </svg>
+            ${compact ? '' : `<span class="local-frame-label">${safeCap}</span>`}
+            <span class="local-frame-path">${safeSrc}</span>
+          </div>
+        `;
+      }
+
+      function goToIgSlide(index) {
+        const homePhotos = (state.photos && state.photos.home) || [];
+        if (!homePhotos.length) return;
+        igCurrentSlide = ((index % homePhotos.length) + homePhotos.length) % homePhotos.length;
+        const slides = $('#ig-slides');
+        if (slides) {
+          if (hasGSAP) {
+            gsap.to(slides, {
+              xPercent: -igCurrentSlide * 100,
+              duration: 0.58,
+              ease: 'power3.out',
+              overwrite: true
+            });
+          } else {
+            slides.style.transform = `translateX(-${igCurrentSlide * 100}%)`;
+          }
+        }
+        $$('#ig-dots .ig-dot').forEach((d, i) => d.classList.toggle('active', i === igCurrentSlide));
+      }
+
+      function renderPhoto() {
+        const avatar = $('#ig-avatar-inner');
+        const initial = (state.recipientName || 'O').trim().charAt(0).toUpperCase() || 'O';
+        $('#seal-initial').textContent = initial;
+        const letterSeal = $('#letter-seal-initial');
+        if (letterSeal) {
+          letterSeal.textContent = (state.senderName || 'A').trim().charAt(0).toUpperCase() || 'A';
+        }
+
+        const homePhotos = (state.photos && state.photos.home) || [
+          { src: 'photos/home-1.jpg', caption: 'My favourite frame' },
+          { src: 'photos/home-2.jpg', caption: 'Always smiling' },
+          { src: 'photos/home-3.jpg', caption: 'Forever bsf' }
+        ];
+
+        // Avatar tries home-1 photo, falls back to initial
+        avatar.innerHTML = `<img src="${escapeHTML(homePhotos[0].src)}" alt="" onerror="this.parentElement.textContent='${escapeHTML(initial)}';" />`;
+
+        // #home Instagram Carousel
+        const slidesWrap = $('#ig-slides');
+        const dotsWrap = $('#ig-dots');
+        if (slidesWrap && dotsWrap) {
+          slidesWrap.innerHTML = homePhotos
+            .map((p) => `<div class="ig-slide">${createLocalFrameHTML(p.src, p.caption, false)}</div>`)
+            .join('');
+          dotsWrap.innerHTML = homePhotos
+            .map((_, i) => `<button type="button" class="ig-dot${i === igCurrentSlide ? ' active' : ''}" aria-label="Photo ${i + 1}" data-slide="${i}"></button>`)
+            .join('');
+          $$('.ig-dot', dotsWrap).forEach((btn) => {
+            btn.addEventListener('click', () => goToIgSlide(Number(btn.dataset.slide)));
+          });
+          goToIgSlide(igCurrentSlide);
+        }
+
+        // #letter Polaroids
+        const letterPolaroids = $('#letter-polaroids');
+        if (letterPolaroids) {
+          const items = (state.photos && state.photos.letter) || [];
+          letterPolaroids.innerHTML = items
+            .map((p, i) => `
+              <figure class="polaroid-frame ${i % 2 === 0 ? 'tilt-left' : 'tilt-right'}">
+                <div class="polaroid-media">${createLocalFrameHTML(p.src, p.caption, false)}</div>
+                <figcaption class="polaroid-caption">${escapeHTML(p.caption || '')}</figcaption>
+              </figure>
+            `)
+            .join('');
+        }
+
+        // #wishes Polaroids
+        const wishPolaroids = $('#wish-polaroids');
+        if (wishPolaroids) {
+          const items = (state.photos && state.photos.wishes) || [];
+          wishPolaroids.innerHTML = items
+            .map((p, i) => `
+              <figure class="polaroid-frame ${i % 2 === 0 ? 'tilt-left' : 'tilt-right'}">
+                <div class="polaroid-media">${createLocalFrameHTML(p.src, p.caption, false)}</div>
+                <figcaption class="polaroid-caption">${escapeHTML(p.caption || '')}</figcaption>
+              </figure>
+            `)
+            .join('');
+        }
+      }
+
+      function renderContent() {
+        // Simple bound fields
+        $$('[data-bind]').forEach((el) => {
+          const key = el.dataset.bind;
+          if (key === 'senderLower') {
+            el.textContent = (state.senderName || 'aswin').toLowerCase().replace(/\s+/g, '');
+          } else if (key === 'coverLetterPeek') {
+            el.textContent = `Dearest ${state.recipientName || 'Oviya'},`;
+          } else if (state[key] !== undefined) {
+            el.textContent = state[key];
+          }
+        });
+
+        document.title = `For ${state.recipientName || 'Oviya'} — Happy New Year 2027`;
+
+        // Letter paragraphs
+        const letterContainer = $('#letter-body-container');
+        letterContainer.innerHTML = (state.letterParagraphs || [])
+          .filter((p) => p.trim().length > 0)
+          .map((p) => `<p class="letter-para letter-stagger">${escapeHTML(p)}</p>`)
+          .join('');
+
+        // Memories timeline
+        const timeline = $('#memories-timeline');
+        const spine = $('#timeline-spine');
+        const bead = $('#timeline-bead');
+        timeline.innerHTML = '';
+        timeline.appendChild(spine);
+        if (bead) timeline.appendChild(bead);
+        (state.memories || []).forEach((m, idx) => {
+          const side = idx % 2 === 0 ? 'left' : 'right';
+          const memSrc = (state.photos && state.photos.memories && state.photos.memories[idx]) || `photos/memory-${idx + 1}.jpg`;
+          const item = document.createElement('div');
+          item.className = `memory-item ${side}`;
+          item.innerHTML = `
+            <span class="memory-dot" aria-hidden="true"></span>
+            <div class="memory-card">
+              <div class="memory-media">${createLocalFrameHTML(memSrc, m.title, false)}</div>
+              <div class="memory-tag">${escapeHTML(m.tag || `Memory 0${idx + 1}`)}</div>
+              <h3 class="memory-title">${escapeHTML(m.title)}</h3>
+              <p class="memory-text">${escapeHTML(m.text)}</p>
+            </div>
+          `;
+          timeline.appendChild(item);
+        });
+
+        // Appreciation flip cards
+        const grid = $('#flip-cards-grid');
+        grid.innerHTML = '';
+        (state.cards || []).forEach((c, idx) => {
+          const cardSrc = (state.photos && state.photos.cards && state.photos.cards[idx]) || `photos/card-${idx + 1}.jpg`;
+          const card = document.createElement('div');
+          card.className = 'flip-card';
+          card.setAttribute('role', 'button');
+          card.setAttribute('tabindex', '0');
+          card.setAttribute('aria-label', `${c.title} — tap to flip`);
+          card.dataset.flipped = 'false';
+          card.innerHTML = `
+            <div class="flip-card-inner">
+              <div class="flip-face flip-front">
+                <div class="flip-icon" aria-hidden="true">${escapeHTML(c.icon || '✦')}</div>
+                <h3 class="flip-title">${escapeHTML(c.title)}</h3>
+                <span class="flip-tap-hint">Tap to reveal</span>
+              </div>
+              <div class="flip-face flip-back">
+                <div class="flip-card-media">${createLocalFrameHTML(cardSrc, c.title, true)}</div>
+                <h3 class="flip-back-title">${escapeHTML(c.title)}</h3>
+                <p class="flip-back-text">${escapeHTML(c.text)}</p>
+              </div>
+            </div>
+          `;
+
+          const toggleFlip = () => {
+            const inner = $('.flip-card-inner', card);
+            const flipped = card.dataset.flipped === 'true';
+            card.dataset.flipped = flipped ? 'false' : 'true';
+            const r = card.getBoundingClientRect();
+            spawnSparkleRing(r.left + r.width / 2, r.top + r.height / 2, 1.8);
+            if (hasGSAP) {
+              const ftl = gsap.timeline({ overwrite: true });
+              ftl.to(inner, {
+                rotationY: flipped ? 0 : 180,
+                duration: 0.78,
+                ease: 'back.out(1.45)'
+              })
+                .to(card, { scale: 1.045, duration: 0.18, ease: 'power2.out' }, 0)
+                .to(card, { scale: 1, duration: 0.45, ease: 'elastic.out(1, 0.55)' }, 0.2);
+            } else {
+              inner.style.transform = flipped ? 'rotateY(0deg)' : 'rotateY(180deg)';
+            }
+          };
+
+          card.addEventListener('click', toggleFlip);
+          card.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter' || e.key === ' ') {
+              e.preventDefault();
+              toggleFlip();
+            }
+          });
+
+          grid.appendChild(card);
+        });
+
+        // Wish chips
+        const chipsWrap = $('#wish-chips');
+        chipsWrap.innerHTML = '';
+        (state.wishes || []).forEach((w, idx) => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'wish-chip';
+          btn.dataset.wish = String(idx);
+          btn.textContent = w.label;
+          btn.addEventListener('click', () => triggerWish(idx));
+          chipsWrap.appendChild(btn);
+        });
+
+        renderPhoto();
+      }
+
+      /* Wire Instagram carousel prev/next arrows */
+      $('#ig-prev-btn').addEventListener('click', (e) => {
+        e.stopPropagation();
+        goToIgSlide(igCurrentSlide - 1);
+      });
+      $('#ig-next-btn').addEventListener('click', (e) => {
+        e.stopPropagation();
+        goToIgSlide(igCurrentSlide + 1);
+      });
+
+      /* ---------------------------------------------------------
+         5. GSAP Page-Specific Animations & Flowing Motion
+         --------------------------------------------------------- */
+      function clearPageAmbient() {
+        if (pageAmbientTweens.length) {
+          pageAmbientTweens.forEach((t) => t && t.kill && t.kill());
+          pageAmbientTweens = [];
+        }
+        if (wishStarTweens.length) {
+          wishStarTweens.forEach((t) => t && t.kill && t.kill());
+          wishStarTweens = [];
+        }
+        if (ambientLanternTimer) {
+          clearInterval(ambientLanternTimer);
+          ambientLanternTimer = null;
+        }
+      }
+
+      function initAmbientOrbs() {
+        if (!hasGSAP) return;
+        gsap.to('.orb-1', {
+          x: 34, y: 24, scale: 1.16, opacity: 0.62,
+          duration: 7.5, repeat: -1, yoyo: true, ease: 'sine.inOut'
+        });
+        gsap.to('.orb-2', {
+          x: -42, y: -32, scale: 1.22, opacity: 0.58,
+          duration: 9.2, repeat: -1, yoyo: true, ease: 'sine.inOut'
+        });
+        gsap.to('.orb-3', {
+          x: 38, y: -28, scale: 1.18, opacity: 0.72,
+          duration: 8.4, repeat: -1, yoyo: true, ease: 'sine.inOut'
+        });
+        gsap.to('.orb-4', {
+          x: -36, y: 26, scale: 1.2, opacity: 0.68,
+          duration: 10.2, repeat: -1, yoyo: true, ease: 'sine.inOut'
+        });
+      }
+
+      function spawnSparkleRing(x, y, maxScale = 2.6) {
+        if (!hasGSAP) return;
+        const ring = document.createElement('div');
+        ring.className = 'sparkle-ring';
+        ring.style.left = `${x - 12}px`;
+        ring.style.top = `${y - 12}px`;
+        document.body.appendChild(ring);
+        gsap.fromTo(
+          ring,
+          { scale: 0.4, autoAlpha: 0.9 },
+          {
+            scale: maxScale,
+            autoAlpha: 0,
+            duration: 0.75,
+            ease: 'power2.out',
+            onComplete: () => ring.remove()
+          }
+        );
+      }
+
+      function initCursorDust() {
+        if (!hasGSAP) return;
+        let lastTime = 0;
+        window.addEventListener('pointermove', (e) => {
+          const now = performance.now();
+          if (now - lastTime < 46) return;
+          lastTime = now;
+
+          const dot = document.createElement('div');
+          dot.className = 'cursor-dust';
+          const size = 3 + Math.random() * 4.5;
+          dot.style.width = `${size}px`;
+          dot.style.height = `${size}px`;
+          document.body.appendChild(dot);
+
+          gsap.fromTo(
+            dot,
+            { x: e.clientX - size / 2, y: e.clientY - size / 2, scale: 1, autoAlpha: 0.78 },
+            {
+              x: e.clientX + (Math.random() - 0.5) * 32,
+              y: e.clientY - 18 - Math.random() * 24,
+              scale: 0.15,
+              autoAlpha: 0,
+              duration: 0.85 + Math.random() * 0.35,
+              ease: 'power2.out',
+              onComplete: () => dot.remove()
+            }
+          );
+        }, { passive: true });
+      }
+
+      function resetEnvelopeVisuals() {
+        envelopeOpening = false;
+        const flap = $('#env-flap');
+        const letter = $('#env-letter');
+        const seal = $('#wax-seal');
+        const glow = $('#env-glow');
+        const env = $('#envelope');
+
+        if (envFloatTween) {
+          envFloatTween.kill();
+          envFloatTween = null;
+        }
+
+        if (hasGSAP) {
+          gsap.killTweensOf([flap, letter, seal, glow, env]);
+          gsap.set(flap, { rotationX: 0, zIndex: 5 });
+          gsap.set(letter, { yPercent: 0, scale: 1 });
+          gsap.set(seal, { scale: 1, autoAlpha: 1 });
+          gsap.set(glow, { scale: 1, opacity: 0.62 });
+          gsap.set(env, { y: 0, rotation: 0, rotationX: 0, rotationY: 0, scale: 1 });
+
+          // Seamless figure-8 floating flow
+          envFloatTween = gsap.to(env, {
+            y: -14,
+            rotation: 1.4,
+            rotationY: 5,
+            rotationX: 3,
+            duration: 2.75,
+            ease: 'sine.inOut',
+            repeat: -1,
+            yoyo: true
+          });
+
+          pageAmbientTweens.push(
+            gsap.to(seal, {
+              scale: 1.09,
+              duration: 1.45,
+              ease: 'sine.inOut',
+              repeat: -1,
+              yoyo: true
+            }),
+            gsap.to(glow, {
+              scale: 1.18,
+              opacity: 0.92,
+              duration: 2.1,
+              ease: 'sine.inOut',
+              repeat: -1,
+              yoyo: true
+            })
+          );
+        } else {
+          flap.style.transform = '';
+          letter.style.transform = '';
+          seal.style.opacity = '1';
+        }
+      }
+
+      function playEnvelopeOpenSequence() {
+        if (envelopeOpening) return;
+        envelopeOpening = true;
+
+        if (envFloatTween) {
+          envFloatTween.kill();
+          envFloatTween = null;
+        }
+
+        if (!hasGSAP) {
+          launchConfettiBurst();
+          goToRoute('home');
+          return;
+        }
+
+        const flap = $('#env-flap');
+        const letter = $('#env-letter');
+        const seal = $('#wax-seal');
+        const glow = $('#env-glow');
+        const env = $('#envelope');
+
+        const sealRect = seal.getBoundingClientRect();
+        const tl = gsap.timeline({
+          onComplete: () => {
+            launchConfettiBurst();
+            gsap.delayedCall(0.32, () => goToRoute('home'));
+          }
+        });
+
+        tl.to(env, { y: 6, scale: 0.985, duration: 0.16, ease: 'power2.in' })
+          .to(env, { y: -10, rotation: 0, rotationY: 0, rotationX: 0, scale: 1.045, duration: 0.36, ease: 'power3.out' })
+          .to(glow, { scale: 1.48, opacity: 1, duration: 0.45, ease: 'power2.out' }, '<')
+          .to(seal, {
+            scale: 1.24,
+            duration: 0.18,
+            ease: 'back.out(2.2)',
+            onComplete: () => spawnSparkleRing(sealRect.left + sealRect.width / 2, sealRect.top + sealRect.height / 2, 4.2)
+          }, '-=0.1')
+          .to(seal, { scale: 0.2, autoAlpha: 0, duration: 0.28, ease: 'power3.in' })
+          .to(flap, { rotationX: -178, duration: 0.78, ease: 'power3.inOut' }, '-=0.06')
+          .set(flap, { zIndex: 1 })
+          .to(letter, { yPercent: -56, scale: 1.06, duration: 0.76, ease: 'back.out(1.45)' }, '-=0.28')
+          .to(glow, { scale: 1.78, opacity: 0.96, duration: 0.38, ease: 'power2.out' }, '-=0.4');
+      }
+
+      $('#btn-open-envelope').addEventListener('click', playEnvelopeOpenSequence);
+      $('#envelope').addEventListener('click', playEnvelopeOpenSequence);
+      $('#envelope').addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          playEnvelopeOpenSequence();
+        }
+      });
+
+      /* 3D Perspective Tilt on #home Instagram Frame using gsap.quickTo() */
+      function initInstagramTilt() {
+        const card = $('#ig-card');
+        const shimmer = $('#ig-shimmer');
+        if (!card || !hasGSAP) return;
+
+        const rotXTo = gsap.quickTo(card, 'rotationX', { duration: 0.45, ease: 'power3.out' });
+        const rotYTo = gsap.quickTo(card, 'rotationY', { duration: 0.45, ease: 'power3.out' });
+        const shimmerXTo = gsap.quickTo(shimmer, 'xPercent', { duration: 0.55, ease: 'power2.out' });
+
+        const stage = card.parentElement;
+        function updateTilt(clientX, clientY) {
+          const rect = card.getBoundingClientRect();
+          const px = (clientX - rect.left) / rect.width - 0.5;
+          const py = (clientY - rect.top) / rect.height - 0.5;
+          rotYTo(px * 14);
+          rotXTo(-py * 12);
+          shimmerXTo(px * 90);
+        }
+
+        stage.addEventListener('pointermove', (e) => {
+          updateTilt(e.clientX, e.clientY);
+        });
+
+        stage.addEventListener('pointerleave', () => {
+          rotXTo(0);
+          rotYTo(0);
+          shimmerXTo(-70);
+        });
+      }
+
+      /* Floating GSAP Sky Lantern Launch (supports ambient + mini cascade) */
+      function launchLantern(labelText, opts = {}) {
+        const layer = $('#lantern-layer');
+        const el = document.createElement('div');
+        el.className = 'sky-lantern';
+        const isAmbient = Boolean(opts.ambient);
+        const startLeft = opts.left !== undefined ? opts.left : (12 + Math.random() * 76);
+        el.style.left = `${startLeft}%`;
+        if (isAmbient) {
+          el.style.transform = 'scale(0.62)';
+          el.style.opacity = '0.5';
+        }
+        el.innerHTML = `
+          ${labelText ? `<span class="lantern-label">${escapeHTML(labelText)}</span>` : ''}
+          <div class="lantern-body"><div class="lantern-flame"></div></div>
+        `;
+        layer.appendChild(el);
+
+        if (!hasGSAP) {
+          setTimeout(() => el.remove(), 4000);
+          return;
+        }
+
+        const driftX = (Math.random() - 0.5) * (isAmbient ? 120 : 170);
+        const duration = opts.duration || (isAmbient ? 9.5 + Math.random() * 4 : 5.8 + Math.random() * 2.2);
+        const peakAlpha = isAmbient ? 0.52 : 0.96;
+        const baseScale = opts.scale || (isAmbient ? 0.52 : 0.78);
+
+        const tl = gsap.timeline({ onComplete: () => el.remove() });
+        tl.fromTo(
+          el,
+          { y: 0, x: 0, scale: baseScale, autoAlpha: 0, rotation: (Math.random() - 0.5) * 10 },
+          {
+            y: -(window.innerHeight + 210),
+            scale: baseScale * 1.28,
+            duration,
+            ease: 'power1.out'
+          }
+        )
+          .to(el, {
+            x: driftX * 0.45,
+            rotation: 8,
+            duration: duration * 0.34,
+            ease: 'sine.inOut'
+          }, 0)
+          .to(el, {
+            x: -driftX * 0.35,
+            rotation: -7,
+            duration: duration * 0.34,
+            ease: 'sine.inOut'
+          }, duration * 0.34)
+          .to(el, {
+            x: driftX * 0.65,
+            rotation: 5,
+            duration: duration * 0.32,
+            ease: 'sine.inOut'
+          }, duration * 0.68)
+          .to(el, { autoAlpha: peakAlpha, duration: 0.9, ease: 'power2.out' }, 0)
+          .to(el, { autoAlpha: 0, duration: 1.5, ease: 'power2.in' }, duration - 1.5);
+      }
+
+      function triggerWish(index) {
+        const wish = (state.wishes || [])[index];
+        if (!wish) return;
+
+        $$('.jar-star').forEach((s) => s.classList.toggle('active', Number(s.dataset.wish) === index));
+        $$('.wish-chip').forEach((c) => c.classList.toggle('active', Number(c.dataset.wish) === index));
+
+        const card = $('#wish-reveal-card');
+        const title = $('#wish-reveal-title');
+        const text = $('#wish-reveal-text');
+
+        if (hasGSAP) {
+          gsap.fromTo(
+            card,
+            { scale: 0.95, autoAlpha: 0.55 },
+            {
+              scale: 1,
+              autoAlpha: 1,
+              duration: 0.45,
+              ease: 'back.out(1.7)',
+              onStart: () => {
+                title.textContent = wish.title;
+                text.textContent = wish.text;
+              }
+            }
+          );
+
+          const star = $(`.jar-star[data-wish="${index}"]`);
+          if (star) {
+            gsap.fromTo(
+              star,
+              { scale: 1 },
+              { scale: 1.32, duration: 0.24, yoyo: true, repeat: 1, ease: 'power2.out' }
+            );
+          }
+        } else {
+          title.textContent = wish.title;
+          text.textContent = wish.text;
+        }
+
+        const starEl = $(`.jar-star[data-wish="${index}"]`);
+        if (starEl) {
+          const r = starEl.getBoundingClientRect();
+          spawnSparkleRing(r.left + r.width / 2, r.top + r.height / 2, 2.8);
+        }
+        launchLantern(wish.label);
+        setTimeout(() => launchLantern('', { scale: 0.48, duration: 5.2, left: 20 + Math.random() * 60 }), 220);
+        setTimeout(() => launchLantern('', { scale: 0.42, duration: 6.1, left: 16 + Math.random() * 68 }), 460);
+      }
+
+      $$('.jar-star').forEach((btn) => {
+        btn.addEventListener('click', () => triggerWish(Number(btn.dataset.wish)));
+      });
+
+      /* Magnetic / Glow Hover Micro-Interaction on Progression Buttons */
+      function initMagneticButtons() {
+        if (!hasGSAP) return;
+        $$('.cta-btn').forEach((btn) => {
+          const xTo = gsap.quickTo(btn, 'x', { duration: 0.3, ease: 'power3.out' });
+          const yTo = gsap.quickTo(btn, 'y', { duration: 0.3, ease: 'power3.out' });
+
+          btn.addEventListener('pointermove', (e) => {
+            const rect = btn.getBoundingClientRect();
+            const dx = e.clientX - (rect.left + rect.width / 2);
+            const dy = e.clientY - (rect.top + rect.height / 2);
+            xTo(dx * 0.14);
+            yTo(dy * 0.18);
+          });
+
+          btn.addEventListener('pointerleave', () => {
+            gsap.to(btn, { x: 0, y: 0, duration: 0.55, ease: 'elastic.out(1, 0.5)' });
+          });
+
+          btn.addEventListener('pointerdown', () => {
+            gsap.to(btn, { scale: 0.96, duration: 0.12, ease: 'power2.out' });
+          });
+
+          btn.addEventListener('pointerup', () => {
+            gsap.to(btn, { scale: 1, duration: 0.35, ease: 'back.out(2)' });
+          });
+        });
+      }
+
+      /* Run entrance timeline + continuous flowing idle motion for each route */
+      function playPageEntrance(route) {
+        if (!hasGSAP) return;
+        clearPageAmbient();
+
+        if (route === 'cover') {
+          resetEnvelopeVisuals();
+          gsap.fromTo(
+            '#page-cover .eyebrow, #page-cover .page-title, #page-cover .page-subtitle, #page-cover .gold-rule, #page-cover .cta-btn',
+            { autoAlpha: 0, y: 24 },
+            { autoAlpha: 1, y: 0, duration: 0.78, stagger: 0.09, ease: 'power3.out', overwrite: true }
+          );
+          return;
+        }
+
+        if (route === 'home') {
+          gsap.fromTo(
+            '#page-home .eyebrow, #page-home .page-title',
+            { autoAlpha: 0, y: 22 },
+            { autoAlpha: 1, y: 0, duration: 0.68, stagger: 0.09, ease: 'power3.out' }
+          );
+          gsap.fromTo(
+            '#ig-card',
+            { autoAlpha: 0, y: 48, scale: 0.9, rotationX: 16, rotationY: -6 },
+            { autoAlpha: 1, y: 0, scale: 1, rotationX: 0, rotationY: 0, duration: 0.95, ease: 'back.out(1.45)' }
+          );
+          gsap.fromTo(
+            '#page-home .cta-btn',
+            { autoAlpha: 0, y: 20 },
+            { autoAlpha: 1, y: 0, duration: 0.62, delay: 0.35, ease: 'power3.out' }
+          );
+
+          // Continuous gentle levitation on outer wrapper + looping golden shimmer sweep
+          pageAmbientTweens.push(
+            gsap.to('#ig-float-wrap', {
+              y: -9,
+              rotation: 0.6,
+              duration: 3.1,
+              repeat: -1,
+              yoyo: true,
+              ease: 'sine.inOut'
+            }),
+            gsap.fromTo(
+              '#ig-shimmer',
+              { xPercent: -105 },
+              {
+                xPercent: 120,
+                duration: 1.55,
+                delay: 0.55,
+                repeat: -1,
+                repeatDelay: 3.1,
+                ease: 'power2.inOut'
+              }
+            )
+          );
+          return;
+        }
+
+        if (route === 'letter') {
+          const stationery = $('#stationery-card');
+          const staggers = $$('#page-letter .letter-stagger');
+          const tl = gsap.timeline({
+            onComplete: () => {
+              pageAmbientTweens.push(
+                gsap.to(stationery, {
+                  y: -5,
+                  rotationZ: 0.25,
+                  duration: 3.8,
+                  repeat: -1,
+                  yoyo: true,
+                  ease: 'sine.inOut'
+                })
+              );
+            }
+          });
+          tl.fromTo(
+            '#page-letter .eyebrow',
+            { autoAlpha: 0, y: 14 },
+            { autoAlpha: 1, y: 0, duration: 0.45, ease: 'power2.out' }
+          )
+            .fromTo(
+              stationery,
+              { autoAlpha: 0, scaleY: 0.72, rotateX: -22, y: 30 },
+              { autoAlpha: 1, scaleY: 1, rotateX: 0, y: 0, duration: 0.92, ease: 'power4.out' },
+              '-=0.14'
+            )
+            .fromTo(
+              staggers,
+              { autoAlpha: 0, y: 16, filter: 'blur(3px)' },
+              { autoAlpha: 1, y: 0, filter: 'blur(0px)', duration: 0.62, stagger: 0.12, ease: 'power2.out' },
+              '-=0.38'
+            )
+            .fromTo(
+              '#page-letter .cta-btn',
+              { autoAlpha: 0, y: 18 },
+              { autoAlpha: 1, y: 0, duration: 0.55, ease: 'power3.out' },
+              '-=0.22'
+            );
+          return;
+        }
+
+        if (route === 'memories') {
+          const spine = $('#timeline-spine');
+          const bead = $('#timeline-bead');
+          const items = $$('#memories-timeline .memory-item');
+          const dots = $$('#memories-timeline .memory-dot');
+          const isMobile = window.innerWidth <= 720;
+
+          const tl = gsap.timeline({
+            onComplete: () => {
+              if (bead) {
+                bead.style.left = isMobile ? '19px' : '50%';
+                pageAmbientTweens.push(
+                  gsap.fromTo(
+                    bead,
+                    { top: '0%', autoAlpha: 0 },
+                    {
+                      top: '100%',
+                      duration: 3.4,
+                      repeat: -1,
+                      ease: 'none',
+                      onRepeat: () => gsap.fromTo(bead, { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.35 })
+                    }
+                  ),
+                  gsap.to(bead, { autoAlpha: 1, duration: 0.35 })
+                );
+              }
+              dots.forEach((d, idx) => {
+                pageAmbientTweens.push(
+                  gsap.to(d, {
+                    scale: 1.4,
+                    duration: 0.9,
+                    repeat: -1,
+                    yoyo: true,
+                    ease: 'sine.inOut',
+                    delay: idx * 0.28
+                  })
+                );
+              });
+              items.forEach((it, idx) => {
+                pageAmbientTweens.push(
+                  gsap.to(it, {
+                    y: idx % 2 === 0 ? -5 : 5,
+                    duration: 2.9 + idx * 0.35,
+                    repeat: -1,
+                    yoyo: true,
+                    ease: 'sine.inOut',
+                    delay: idx * 0.22
+                  })
+                );
+              });
+            }
+          });
+          tl.fromTo(
+            '#page-memories .eyebrow, #page-memories .page-title, #page-memories .page-subtitle',
+            { autoAlpha: 0, y: 18 },
+            { autoAlpha: 1, y: 0, duration: 0.58, stagger: 0.08, ease: 'power3.out' }
+          )
+            .fromTo(
+              spine,
+              { scaleY: 0 },
+              { scaleY: 1, duration: 0.92, ease: 'power3.out' },
+              '-=0.14'
+            )
+            .fromTo(
+              items,
+              {
+                autoAlpha: 0,
+                scale: 0.94,
+                y: 18,
+                x: (i) => (isMobile ? 32 : i % 2 === 0 ? -50 : 50)
+              },
+              {
+                autoAlpha: 1,
+                scale: 1,
+                y: 0,
+                x: 0,
+                duration: 0.72,
+                stagger: 0.16,
+                ease: 'back.out(1.25)'
+              },
+              '-=0.68'
+            )
+            .fromTo(
+              '#page-memories .cta-btn',
+              { autoAlpha: 0, y: 18 },
+              { autoAlpha: 1, y: 0, duration: 0.55, ease: 'power3.out' },
+              '-=0.25'
+            );
+          return;
+        }
+
+        if (route === 'appreciation') {
+          const cards = $$('#flip-cards-grid .flip-card');
+          cards.forEach((c) => {
+            c.dataset.flipped = 'false';
+            gsap.set($('.flip-card-inner', c), { rotationY: 0 });
+          });
+
+          gsap.fromTo(
+            '#page-appreciation .eyebrow, #page-appreciation .page-title, #page-appreciation .page-subtitle',
+            { autoAlpha: 0, y: 18 },
+            { autoAlpha: 1, y: 0, duration: 0.58, stagger: 0.08, ease: 'power3.out' }
+          );
+          gsap.fromTo(
+            cards,
+            { autoAlpha: 0, y: 40, scale: 0.86, rotationX: -12 },
+            {
+              autoAlpha: 1,
+              y: 0,
+              scale: 1,
+              rotationX: 0,
+              duration: 0.76,
+              stagger: { from: 'start', amount: 0.42 },
+              ease: 'back.out(1.55)',
+              delay: 0.15,
+              onComplete: () => {
+                cards.forEach((c, idx) => {
+                  pageAmbientTweens.push(
+                    gsap.to(c, {
+                      y: -6,
+                      duration: 2.5 + idx * 0.3,
+                      repeat: -1,
+                      yoyo: true,
+                      ease: 'sine.inOut',
+                      delay: idx * 0.25
+                    })
+                  );
+                });
+              }
+            }
+          );
+          gsap.fromTo(
+            '#page-appreciation .cta-btn',
+            { autoAlpha: 0, y: 18 },
+            { autoAlpha: 1, y: 0, duration: 0.52, delay: 0.48, ease: 'power3.out' }
+          );
+          return;
+        }
+
+        if (route === 'wishes') {
+          gsap.fromTo(
+            '#page-wishes .eyebrow, #page-wishes .page-title, #page-wishes .page-subtitle',
+            { autoAlpha: 0, y: 18 },
+            { autoAlpha: 1, y: 0, duration: 0.58, stagger: 0.08, ease: 'power3.out' }
+          );
+          gsap.fromTo(
+            '#wish-jar-stage, #wish-chips, #wish-reveal-card, #page-wishes .cta-btn',
+            { autoAlpha: 0, y: 26 },
+            { autoAlpha: 1, y: 0, duration: 0.68, stagger: 0.1, ease: 'power3.out', delay: 0.12 }
+          );
+
+          pageAmbientTweens.push(
+            gsap.to('#wish-jar-stage', {
+              y: -7,
+              rotation: 0.8,
+              duration: 3.4,
+              repeat: -1,
+              yoyo: true,
+              ease: 'sine.inOut'
+            })
+          );
+
+          $$('.jar-star').forEach((star, idx) => {
+            const t = gsap.to(star, {
+              y: -12 - (idx % 2) * 5,
+              x: idx % 2 === 0 ? 4 : -4,
+              scale: 1.08,
+              opacity: 0.78,
+              duration: 1.85 + idx * 0.35,
+              repeat: -1,
+              yoyo: true,
+              ease: 'sine.inOut',
+              delay: idx * 0.18
+            });
+            wishStarTweens.push(t);
+          });
+
+          // Continuous ambient golden lanterns drifting softly behind the jar
+          launchLantern('', { ambient: true, left: 16 });
+          setTimeout(() => { if (currentRoute === 'wishes') launchLantern('', { ambient: true, left: 82 }); }, 1100);
+          ambientLanternTimer = setInterval(() => {
+            if (currentRoute === 'wishes') launchLantern('', { ambient: true });
+          }, 2600);
+        }
+      }
+
+      /* ---------------------------------------------------------
+         6. Multi-Page Hash Router
+         --------------------------------------------------------- */
+      function normalizeRoute(hash) {
+        const clean = String(hash || '').replace(/^#\/?/, '').trim().toLowerCase();
+        return ROUTES.includes(clean) ? clean : 'cover';
+      }
+
+      function goToRoute(route) {
+        const target = ROUTES.includes(route) ? route : 'cover';
+        if (window.location.hash !== `#${target}`) {
+          window.location.hash = `#${target}`;
+          return;
+        }
+        renderRoute(target);
+      }
+
+      function renderRoute(route) {
+        if (route === currentRoute || isTransitioning) return;
+        const nextEl = $(`#page-${route}`);
+        if (!nextEl) return;
+
+        const prevEl = currentRoute ? $(`#page-${currentRoute}`) : null;
+        currentRoute = route;
+        nextEl.scrollTop = 0;
+
+        if (!prevEl || !hasGSAP) {
+          $$('.page').forEach((p) => {
+            p.classList.remove('is-active');
+            p.style.visibility = 'hidden';
+            p.style.opacity = '0';
+          });
+          nextEl.classList.add('is-active');
+          nextEl.style.visibility = 'visible';
+          nextEl.style.opacity = '1';
+          if (hasGSAP) {
+            gsap.set(nextEl, { autoAlpha: 1, y: 0, scale: 1 });
+          }
+          playPageEntrance(route);
+          return;
+        }
+
+        isTransitioning = true;
+        prevEl.classList.remove('is-active');
+        nextEl.classList.add('is-active');
+
+        const veil = $('#transition-veil');
+        const tl = gsap.timeline({
+          onComplete: () => {
+            isTransitioning = false;
+          }
+        });
+
+        tl.to(prevEl, {
+          autoAlpha: 0,
+          y: -32,
+          scale: 0.965,
+          duration: 0.42,
+          ease: 'power2.inOut'
+        })
+          .fromTo(
+            veil,
+            { autoAlpha: 0, xPercent: -25, scale: 0.9 },
+            { autoAlpha: 0.95, xPercent: 0, scale: 1.12, duration: 0.32, ease: 'power2.out' },
+            0.08
+          )
+          .to(veil, { autoAlpha: 0, xPercent: 25, duration: 0.48, ease: 'power2.in' }, 0.36)
+          .fromTo(
+            nextEl,
+            { autoAlpha: 0, y: 32, scale: 0.975 },
+            {
+              autoAlpha: 1,
+              y: 0,
+              scale: 1,
+              duration: 0.58,
+              ease: 'power3.out',
+              onStart: () => playPageEntrance(route)
+            },
+            '-=0.52'
+          );
+      }
+
+      // Wire all single progression buttons
+      $$('[data-next]').forEach((btn) => {
+        btn.addEventListener('click', () => goToRoute(btn.dataset.next));
+      });
+
+      window.addEventListener('hashchange', () => {
+        renderRoute(normalizeRoute(window.location.hash));
+      });
+
+      /* ---------------------------------------------------------
+         7. Personalize Drawer & Ready-to-Share HTML Exporter
+         --------------------------------------------------------- */
+      const drawer = $('#settings-drawer');
+      const backdrop = $('#drawer-backdrop');
+
+      function openDrawer() {
+        syncDrawerInputs();
+        drawer.classList.add('open');
+        backdrop.classList.add('open');
+        drawer.setAttribute('aria-hidden', 'false');
+      }
+
+      function closeDrawer() {
+        drawer.classList.remove('open');
+        backdrop.classList.remove('open');
+        drawer.setAttribute('aria-hidden', 'true');
+      }
+
+      $('#settings-toggle').addEventListener('click', openDrawer);
+      $('#drawer-close').addEventListener('click', closeDrawer);
+      backdrop.addEventListener('click', closeDrawer);
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && drawer.classList.contains('open')) closeDrawer();
+      });
+
+      // Simple top-level bound fields in drawer
+      $$('[data-field]').forEach((inp) => {
+        inp.addEventListener('input', () => {
+          state[inp.dataset.field] = inp.value;
+          renderContent();
+        });
+      });
+
+      $('#inp-letter-body').addEventListener('input', (e) => {
+        state.letterParagraphs = e.target.value
+          .split(/\n\s*\n/)
+          .map((s) => s.trim())
+          .filter(Boolean);
+        renderContent();
+      });
+
+      function buildDynamicDrawerFields() {
+        // Memories
+        const memSec = $('#drawer-memories-section');
+        memSec.innerHTML = '<h3 class="drawer-section-title">2026 Memories (#memories)</h3>';
+        state.memories.forEach((m, i) => {
+          const wrap = document.createElement('div');
+          wrap.className = 'field';
+          wrap.innerHTML = `
+            <label>Memory ${i + 1} Title &amp; Text</label>
+            <input type="text" value="${escapeHTML(m.title)}" data-mem-idx="${i}" data-mem-key="title" />
+            <textarea rows="2" data-mem-idx="${i}" data-mem-key="text">${escapeHTML(m.text)}</textarea>
+          `;
+          memSec.appendChild(wrap);
+        });
+        $$('[data-mem-idx]', memSec).forEach((el) => {
+          el.addEventListener('input', () => {
+            state.memories[Number(el.dataset.memIdx)][el.dataset.memKey] = el.value;
+            renderContent();
+          });
+        });
+
+        // Cards
+        const cardSec = $('#drawer-cards-section');
+        cardSec.innerHTML = '<h3 class="drawer-section-title">Flip Cards (#appreciation)</h3>';
+        state.cards.forEach((c, i) => {
+          const wrap = document.createElement('div');
+          wrap.className = 'field';
+          wrap.innerHTML = `
+            <label>Card ${i + 1} Title &amp; Back Message</label>
+            <input type="text" value="${escapeHTML(c.title)}" data-card-idx="${i}" data-card-key="title" />
+            <textarea rows="2" data-card-idx="${i}" data-card-key="text">${escapeHTML(c.text)}</textarea>
+          `;
+          cardSec.appendChild(wrap);
+        });
+        $$('[data-card-idx]', cardSec).forEach((el) => {
+          el.addEventListener('input', () => {
+            state.cards[Number(el.dataset.cardIdx)][el.dataset.cardKey] = el.value;
+            renderContent();
+          });
+        });
+
+        // Wishes
+        const wishSec = $('#drawer-wishes-section');
+        wishSec.innerHTML = '<h3 class="drawer-section-title">2027 Wishes (#wishes)</h3>';
+        state.wishes.forEach((w, i) => {
+          const wrap = document.createElement('div');
+          wrap.className = 'field';
+          wrap.innerHTML = `
+            <label>Wish ${i + 1} Title &amp; Message</label>
+            <input type="text" value="${escapeHTML(w.title)}" data-wish-idx="${i}" data-wish-key="title" />
+            <textarea rows="2" data-wish-idx="${i}" data-wish-key="text">${escapeHTML(w.text)}</textarea>
+          `;
+          wishSec.appendChild(wrap);
+        });
+        $$('[data-wish-idx]', wishSec).forEach((el) => {
+          el.addEventListener('input', () => {
+            state.wishes[Number(el.dataset.wishIdx)][el.dataset.wishKey] = el.value;
+            renderContent();
+          });
+        });
+      }
+
+      function syncDrawerInputs() {
+        $$('[data-field]').forEach((inp) => {
+          inp.value = state[inp.dataset.field] || '';
+        });
+        $('#inp-letter-body').value = (state.letterParagraphs || []).join('\n\n');
+        buildDynamicDrawerFields();
+      }
+
+      $('#reset-defaults-btn').addEventListener('click', () => {
+        state = JSON.parse(JSON.stringify(DEFAULT_DATA));
+        renderContent();
+        syncDrawerInputs();
+      });
+
+      /* Export standalone ready-to-share HTML with embedded JSON + base64 photo */
+      $('#download-html-btn').addEventListener('click', () => {
+        const clone = document.documentElement.cloneNode(true);
+
+        // Close drawer & reset transient UI in exported copy
+        const cDrawer = clone.querySelector('#settings-drawer');
+        const cBackdrop = clone.querySelector('#drawer-backdrop');
+        if (cDrawer) {
+          cDrawer.classList.remove('open');
+          cDrawer.setAttribute('aria-hidden', 'true');
+        }
+        if (cBackdrop) cBackdrop.classList.remove('open');
+
+        const cLanterns = clone.querySelector('#lantern-layer');
+        if (cLanterns) cLanterns.innerHTML = '';
+
+        clone.querySelectorAll('.cursor-dust, .sparkle-ring').forEach((n) => n.remove());
+
+        const cVeil = clone.querySelector('#transition-veil');
+        if (cVeil) cVeil.removeAttribute('style');
+
+        const cAudio = clone.querySelector('#audio-toggle');
+        if (cAudio) cAudio.classList.remove('playing');
+
+        // Clear inline GSAP styles on pages so cover boots fresh
+        clone.querySelectorAll('.page').forEach((p) => {
+          p.classList.remove('is-active');
+          p.removeAttribute('style');
+        });
+
+        // Embed current state (including base64 photo!) safely
+        const dataScript = clone.querySelector('#keepsake-data');
+        const safeJson = JSON.stringify(state, null, 2).replace(/<\//g, '<\\/');
+        dataScript.textContent = '\n' + safeJson + '\n';
+
+        const htmlString = '<!DOCTYPE html>\n' + clone.outerHTML;
+        const blob = new Blob([htmlString], { type: 'text/html;charset=utf-8' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        const safeName = (state.recipientName || 'Oviya').replace(/[^a-z0-9_-]+/gi, '-');
+        a.href = url;
+        a.download = `Happy-New-Year-2027-For-${safeName}.html`;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        setTimeout(() => URL.revokeObjectURL(url), 1500);
+      });
+
+      /* ---------------------------------------------------------
+         8. Boot
+         --------------------------------------------------------- */
+      renderContent();
+      initStarfield();
+      initAmbientOrbs();
+      initCursorDust();
+      sizeConfetti();
+      initInstagramTilt();
+      initMagneticButtons();
+
+      const initialRoute = normalizeRoute(window.location.hash);
+      renderRoute(initialRoute);
+    })();
+  </script>
+</body>
+</html>
