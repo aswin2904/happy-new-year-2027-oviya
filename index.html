@@ -2354,21 +2354,52 @@
       padding: 2rem 1.25rem;
       text-align: center;
       background:
-        linear-gradient(180deg, rgba(255, 245, 249, 0.56) 0%, rgba(255, 232, 244, 0.44) 45%, rgba(255, 240, 232, 0.62) 100%),
+        linear-gradient(180deg, rgba(46, 22, 68, 0.34) 0%, rgba(58, 28, 76, 0.24) 45%, rgba(34, 18, 52, 0.56) 100%),
         url('photos/countdown-bg.jpg') center 52% / cover no-repeat;
-      backdrop-filter: blur(2px);
-      -webkit-backdrop-filter: blur(2px);
+      backdrop-filter: blur(1px);
+      -webkit-backdrop-filter: blur(1px);
       will-change: transform, opacity;
     }
 
-    #countdown-gate .eyebrow,
-    #countdown-gate .page-subtitle,
-    #countdown-gate .cd-note {
-      text-shadow: 0 1px 10px rgba(255, 255, 255, 0.95);
+    #countdown-gate .eyebrow {
+      color: #ffe57f;
+      font-weight: 600;
+      text-shadow: 0 2px 10px rgba(32, 12, 48, 0.85);
     }
 
     #countdown-gate .page-title {
-      filter: drop-shadow(0 2px 12px rgba(255, 255, 255, 0.92));
+      background: linear-gradient(120deg, #ffffff 0%, #fff0b3 45%, #ffd24d 100%);
+      background-size: 200% 200%;
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      filter: drop-shadow(0 3px 14px rgba(32, 12, 48, 0.72));
+    }
+
+    #countdown-gate .page-subtitle,
+    #countdown-gate .cd-note {
+      color: #ffffff;
+      font-weight: 500;
+      text-shadow: 0 2px 12px rgba(32, 12, 48, 0.88);
+    }
+
+    #countdown-gate .cd-box {
+      background: rgba(255, 255, 255, 0.86);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 224, 128, 0.65);
+      box-shadow: 0 12px 30px rgba(32, 12, 48, 0.32);
+    }
+
+    #countdown-gate .cd-num {
+      background: linear-gradient(135deg, #5b2a86 0%, #9b3cb8 55%, #d97706 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    #countdown-gate .cd-label {
+      color: #4c2368;
     }
 
     #countdown-gate.is-locked {
@@ -2911,8 +2942,10 @@
     </div>
 
     <footer class="drawer-footer">
+      <button type="button" class="btn-download" id="save-changes-btn" style="background:linear-gradient(135deg,#7c3aed 0%,#db2777 100%);margin-bottom:0.15rem;">Save Changes to Website</button>
+      <p id="save-status-msg" style="display:none;font-size:0.76rem;font-weight:600;color:#7e22ce;text-align:center;">Saved! Visible on website &#10003;</p>
       <button type="button" class="btn-download" id="download-html-btn">Download Ready-to-Share HTML</button>
-      <p class="drawer-note">Saves your edited text directly into one standalone HTML file referencing your local <code>photos/</code> folder.</p>
+      <p class="drawer-note"><strong>Save</strong> applies changes immediately on this browser. To update the live GitHub Pages link for Oviya, download &amp; replace <code>index.html</code> in your repo.</p>
     </footer>
   </aside>
 
@@ -4515,6 +4548,35 @@
         if (dtMatch) $('#inp-cd-target').value = dtMatch[1];
         buildDynamicDrawerFields();
       }
+
+      // Explicit Save Changes button — reads all inputs, saves to localStorage, updates DOM live
+      $('#save-changes-btn').addEventListener('click', () => {
+        $$('[data-field]').forEach((inp) => {
+          state[inp.dataset.field] = inp.value;
+        });
+        state.letterParagraphs = $('#inp-letter-body').value
+          .split(/\n\s*\n/)
+          .map((s) => s.trim())
+          .filter(Boolean);
+        $$('[data-mem-idx]').forEach((el) => {
+          state.memories[Number(el.dataset.memIdx)][el.dataset.memKey] = el.value;
+        });
+        $$('[data-card-idx]').forEach((el) => {
+          state.cards[Number(el.dataset.cardIdx)][el.dataset.cardKey] = el.value;
+        });
+        $$('[data-wish-idx]').forEach((el) => {
+          state.wishes[Number(el.dataset.wishIdx)][el.dataset.wishKey] = el.value;
+        });
+        saveLocalEdits();
+        renderContent();
+        const status = $('#save-status-msg');
+        if (status) {
+          status.style.display = 'block';
+          status.textContent = 'Saved! Visible on website ✓';
+          clearTimeout(window.__saveMsgTimer);
+          window.__saveMsgTimer = setTimeout(() => { status.style.display = 'none'; }, 3200);
+        }
+      });
 
       $('#reset-defaults-btn').addEventListener('click', () => {
         state = JSON.parse(JSON.stringify(DEFAULT_DATA));
