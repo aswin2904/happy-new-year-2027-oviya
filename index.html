@@ -4421,6 +4421,10 @@
         drawer.classList.remove('open');
         backdrop.classList.remove('open');
         drawer.setAttribute('aria-hidden', 'true');
+        document.body.classList.remove('is-owner');
+        try {
+          sessionStorage.removeItem(OWNER_SESSION_KEY);
+        } catch (e) {}
       }
 
       $('#settings-toggle').addEventListener('click', openDrawer);
