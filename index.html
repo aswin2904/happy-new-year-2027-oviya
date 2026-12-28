@@ -2319,6 +2319,138 @@
       box-shadow: 0 8px 24px rgba(224, 77, 136, 0.32);
     }
     .drawer-note { color: #845068; }
+
+    /* ============================================================
+       COUNTDOWN LOCK SCREEN (Opens Dec 31, 2026 at 11:00 PM IST)
+       ============================================================ */
+    #countdown-gate {
+      position: fixed;
+      inset: 0;
+      z-index: 105;
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 2rem 1.25rem;
+      text-align: center;
+      background:
+        radial-gradient(circle at 18% 20%, rgba(255, 198, 222, 0.85) 0%, transparent 46%),
+        radial-gradient(circle at 82% 20%, rgba(220, 194, 255, 0.85) 0%, transparent 46%),
+        radial-gradient(circle at 75% 82%, rgba(255, 220, 178, 0.85) 0%, transparent 48%),
+        radial-gradient(circle at 20% 80%, rgba(206, 228, 255, 0.82) 0%, transparent 46%),
+        linear-gradient(135deg, rgba(255, 245, 249, 0.96) 0%, rgba(249, 239, 255, 0.96) 50%, rgba(255, 243, 232, 0.96) 100%);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      will-change: transform, opacity;
+    }
+
+    #countdown-gate.is-locked {
+      display: flex;
+    }
+
+    .cd-inner {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 1.15rem;
+      max-width: 620px;
+      width: 100%;
+    }
+
+    .cd-lock-icon {
+      width: 62px;
+      height: 62px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 30%, #fffbe0 0%, #ffd84d 55%, #f5b82e 100%);
+      border: 2px solid rgba(255, 255, 255, 0.9);
+      box-shadow: 0 0 28px rgba(255, 200, 44, 0.55), 0 10px 26px rgba(196, 82, 128, 0.2);
+      display: grid;
+      place-items: center;
+      color: #8a5600;
+      font-size: 1.55rem;
+    }
+
+    .cd-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 0.75rem;
+      width: min(500px, 94vw);
+      margin-top: 0.4rem;
+    }
+
+    .cd-box {
+      background: rgba(255, 255, 255, 0.88);
+      border: 1px solid rgba(232, 90, 144, 0.28);
+      border-radius: 16px;
+      padding: 1rem 0.55rem 0.85rem;
+      box-shadow: 0 14px 32px rgba(196, 82, 128, 0.14), inset 0 1px 0 #ffffff;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.25rem;
+    }
+
+    .cd-num {
+      font-family: var(--font-display);
+      font-size: clamp(2rem, 6vw, 3.1rem);
+      font-weight: 700;
+      line-height: 1;
+      background: linear-gradient(135deg, #d43f79 0%, #a855f7 55%, #f59e0b 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      font-variant-numeric: tabular-nums;
+      will-change: transform;
+    }
+
+    .cd-label {
+      font-size: 0.66rem;
+      font-weight: 600;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: #7a4c61;
+    }
+
+    .cd-note {
+      font-family: var(--font-display);
+      font-style: italic;
+      font-size: 1.08rem;
+      color: #7a4c61;
+      margin-top: 0.35rem;
+    }
+
+    .drawer-toggle-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      font-size: 0.82rem;
+      color: #3d1d2d;
+    }
+
+    .drawer-toggle-row input[type="checkbox"] {
+      width: 18px;
+      height: 18px;
+      accent-color: #e85a90;
+      cursor: pointer;
+    }
+
+    .field input[type="datetime-local"] {
+      width: 100%;
+      border-radius: 9px;
+      border: 1px solid rgba(232, 90, 144, 0.28);
+      background: #ffffff;
+      color: #3d1d2d;
+      font-family: var(--font-sans);
+      font-size: 0.84rem;
+      padding: 0.55rem 0.72rem;
+      outline: none;
+    }
+
+    @media (max-width: 480px) {
+      .cd-grid { gap: 0.45rem; }
+      .cd-box { padding: 0.78rem 0.35rem 0.68rem; border-radius: 12px; }
+    }
   </style>
 </head>
 <body>
@@ -2348,6 +2480,25 @@
       <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c0 .66.39 1.26 1 1.51.16.07.33.1.51.1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
     </svg>
   </button>
+
+  <!-- Countdown Lock Screen (Unlocks Dec 31, 2026 at 11:00 PM IST) -->
+  <section id="countdown-gate" aria-label="Countdown to unlock">
+    <div class="cd-inner">
+      <div class="cd-lock-icon" aria-hidden="true">&#10022;</div>
+      <p class="eyebrow">A Special Surprise Awaits</p>
+      <h1 class="page-title" data-bind="coverTitle">For Oviya</h1>
+      <p class="page-subtitle" id="cd-subtitle">Opens at 11:00 PM &middot; December 31, 2026</p>
+
+      <div class="cd-grid" aria-live="polite">
+        <div class="cd-box"><span class="cd-num" id="cd-days">00</span><span class="cd-label">Days</span></div>
+        <div class="cd-box"><span class="cd-num" id="cd-hours">00</span><span class="cd-label">Hours</span></div>
+        <div class="cd-box"><span class="cd-num" id="cd-mins">00</span><span class="cd-label">Minutes</span></div>
+        <div class="cd-box"><span class="cd-num" id="cd-secs">00</span><span class="cd-label">Seconds</span></div>
+      </div>
+
+      <p class="cd-note">Good things are worth waiting for &#10024;</p>
+    </div>
+  </section>
 
   <!-- Main Hash-Routed Stage -->
   <main id="app">
@@ -2666,6 +2817,19 @@
 
     <div class="drawer-body" id="drawer-fields">
       <section class="drawer-section">
+        <h3 class="drawer-section-title">Countdown Lock (11 PM Dec 31)</h3>
+        <label class="drawer-toggle-row" for="inp-cd-enabled">
+          <span>Enable countdown gate</span>
+          <input id="inp-cd-enabled" type="checkbox" />
+        </label>
+        <div class="field">
+          <label for="inp-cd-target">Unlock Date &amp; Time</label>
+          <input id="inp-cd-target" type="datetime-local" />
+        </div>
+        <button type="button" class="drawer-btn-secondary" id="preview-now-btn">Preview Site Now (Bypass Lock)</button>
+      </section>
+
+      <section class="drawer-section">
         <h3 class="drawer-section-title">Local Photos Folder</h3>
         <p style="font-size:0.78rem;line-height:1.5;color:var(--text-muted);">
           Drop your photos directly into the <code style="color:var(--gold-light);">photos/</code> folder next to <code style="color:var(--gold-light);">index.html</code> (see <code style="color:var(--gold-light);">photos/README.txt</code> for filenames):
@@ -2813,6 +2977,10 @@
         "text": "My favourite wish for 2027 and every year after: that we keep laughing, caring, checking in, and staying best friends forever."
       }
     ],
+    "countdown": {
+      "enabled": true,
+      "unlockAt": "2026-12-31T23:00:00+05:30"
+    },
     "photos": {
       "home": [
         { "src": "photos/home-1.jpg", "caption": "My favourite frame", "pos": "50% 66%" },
@@ -2843,8 +3011,27 @@
       const ROUTES = ['cover', 'home', 'letter', 'memories', 'appreciation', 'wishes'];
       const hasGSAP = typeof window.gsap !== 'undefined';
 
+      const STORAGE_KEY = 'oviya_keepsake_2027_edits_v1';
       const DEFAULT_DATA = JSON.parse(document.getElementById('keepsake-data').textContent);
       let state = JSON.parse(JSON.stringify(DEFAULT_DATA));
+      try {
+        const saved = localStorage.getItem(STORAGE_KEY);
+        if (saved) {
+          const parsed = JSON.parse(saved);
+          state = Object.assign({}, state, parsed);
+          if (parsed.countdown) state.countdown = Object.assign({}, DEFAULT_DATA.countdown, parsed.countdown);
+          if (parsed.photos) state.photos = Object.assign({}, DEFAULT_DATA.photos, parsed.photos);
+        }
+      } catch (e) {}
+
+      function saveLocalEdits() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        } catch (e) {}
+      }
+
+      let countdownTimerId = null;
+      let previewBypassed = false;
 
       let currentRoute = null;
       let isTransitioning = false;
@@ -4181,10 +4368,11 @@
         if (e.key === 'Escape' && drawer.classList.contains('open')) closeDrawer();
       });
 
-      // Simple top-level bound fields in drawer
+      // Simple top-level bound fields in drawer (auto-saved to browser!)
       $$('[data-field]').forEach((inp) => {
         inp.addEventListener('input', () => {
           state[inp.dataset.field] = inp.value;
+          saveLocalEdits();
           renderContent();
         });
       });
@@ -4194,7 +4382,32 @@
           .split(/\n\s*\n/)
           .map((s) => s.trim())
           .filter(Boolean);
+        saveLocalEdits();
         renderContent();
+      });
+
+      // Countdown settings controls
+      $('#inp-cd-enabled').addEventListener('change', (e) => {
+        state.countdown = state.countdown || { enabled: true, unlockAt: '2026-12-31T23:00:00+05:30' };
+        state.countdown.enabled = e.target.checked;
+        previewBypassed = false;
+        saveLocalEdits();
+        initCountdownGate();
+      });
+
+      $('#inp-cd-target').addEventListener('change', (e) => {
+        if (!e.target.value) return;
+        state.countdown = state.countdown || { enabled: true, unlockAt: '2026-12-31T23:00:00+05:30' };
+        state.countdown.unlockAt = e.target.value + ':00+05:30';
+        previewBypassed = false;
+        saveLocalEdits();
+        initCountdownGate();
+      });
+
+      $('#preview-now-btn').addEventListener('click', () => {
+        previewBypassed = true;
+        unlockCountdownGate(false);
+        closeDrawer();
       });
 
       function buildDynamicDrawerFields() {
@@ -4214,6 +4427,7 @@
         $$('[data-mem-idx]', memSec).forEach((el) => {
           el.addEventListener('input', () => {
             state.memories[Number(el.dataset.memIdx)][el.dataset.memKey] = el.value;
+            saveLocalEdits();
             renderContent();
           });
         });
@@ -4234,6 +4448,7 @@
         $$('[data-card-idx]', cardSec).forEach((el) => {
           el.addEventListener('input', () => {
             state.cards[Number(el.dataset.cardIdx)][el.dataset.cardKey] = el.value;
+            saveLocalEdits();
             renderContent();
           });
         });
@@ -4254,6 +4469,7 @@
         $$('[data-wish-idx]', wishSec).forEach((el) => {
           el.addEventListener('input', () => {
             state.wishes[Number(el.dataset.wishIdx)][el.dataset.wishKey] = el.value;
+            saveLocalEdits();
             renderContent();
           });
         });
@@ -4264,13 +4480,19 @@
           inp.value = state[inp.dataset.field] || '';
         });
         $('#inp-letter-body').value = (state.letterParagraphs || []).join('\n\n');
+        const cd = state.countdown || { enabled: true, unlockAt: '2026-12-31T23:00:00+05:30' };
+        $('#inp-cd-enabled').checked = Boolean(cd.enabled);
+        const dtMatch = String(cd.unlockAt || '2026-12-31T23:00').match(/^(\d{4}-\d{2}-\d{2}T\d{2}:\d{2})/);
+        if (dtMatch) $('#inp-cd-target').value = dtMatch[1];
         buildDynamicDrawerFields();
       }
 
       $('#reset-defaults-btn').addEventListener('click', () => {
         state = JSON.parse(JSON.stringify(DEFAULT_DATA));
+        try { localStorage.removeItem(STORAGE_KEY); } catch (e) {}
         renderContent();
         syncDrawerInputs();
+        initCountdownGate();
       });
 
       /* Export standalone ready-to-share HTML with embedded JSON + base64 photo */
@@ -4322,6 +4544,106 @@
       });
 
       /* ---------------------------------------------------------
+         7b. Countdown Lock Gate (Dec 31, 2026 · 11:00 PM IST)
+         --------------------------------------------------------- */
+      function pad2(n) {
+        return String(Math.max(0, Math.floor(n))).padStart(2, '0');
+      }
+
+      function unlockCountdownGate(celebrate) {
+        const gate = $('#countdown-gate');
+        if (countdownTimerId) {
+          clearInterval(countdownTimerId);
+          countdownTimerId = null;
+        }
+        if (!gate || !gate.classList.contains('is-locked')) return;
+        if (celebrate) launchConfettiBurst();
+        if (hasGSAP) {
+          gsap.to(gate, {
+            autoAlpha: 0,
+            scale: 1.04,
+            duration: 0.72,
+            ease: 'power3.out',
+            onComplete: () => {
+              gate.classList.remove('is-locked');
+              gsap.set(gate, { clearProps: 'opacity,visibility,transform' });
+            }
+          });
+        } else {
+          gate.classList.remove('is-locked');
+        }
+      }
+
+      function initCountdownGate() {
+        const gate = $('#countdown-gate');
+        if (!gate) return;
+        if (countdownTimerId) {
+          clearInterval(countdownTimerId);
+          countdownTimerId = null;
+        }
+
+        const cd = state.countdown || { enabled: true, unlockAt: '2026-12-31T23:00:00+05:30' };
+        if (!cd.enabled || previewBypassed) {
+          gate.classList.remove('is-locked');
+          return;
+        }
+
+        const targetMs = Date.parse(cd.unlockAt);
+        if (Number.isNaN(targetMs) || Date.now() >= targetMs) {
+          gate.classList.remove('is-locked');
+          return;
+        }
+
+        // Format readable subtitle
+        try {
+          const dt = new Date(targetMs);
+          const formatted = dt.toLocaleString(undefined, {
+            month: 'long', day: 'numeric', year: 'numeric',
+            hour: 'numeric', minute: '2-digit'
+          });
+          $('#cd-subtitle').textContent = `Opens on ${formatted}`;
+        } catch (e) {}
+
+        gate.classList.add('is-locked');
+        if (hasGSAP) {
+          gsap.fromTo(gate, { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.5 });
+        }
+
+        const dEl = $('#cd-days');
+        const hEl = $('#cd-hours');
+        const mEl = $('#cd-mins');
+        const sEl = $('#cd-secs');
+
+        function tick() {
+          const diff = targetMs - Date.now();
+          if (diff <= 0) {
+            dEl.textContent = '00';
+            hEl.textContent = '00';
+            mEl.textContent = '00';
+            sEl.textContent = '00';
+            unlockCountdownGate(true);
+            return;
+          }
+          const days = Math.floor(diff / 86400000);
+          const hours = Math.floor((diff % 86400000) / 3600000);
+          const mins = Math.floor((diff % 3600000) / 60000);
+          const secs = Math.floor((diff % 60000) / 1000);
+
+          dEl.textContent = pad2(days);
+          hEl.textContent = pad2(hours);
+          mEl.textContent = pad2(mins);
+          sEl.textContent = pad2(secs);
+
+          if (hasGSAP) {
+            gsap.fromTo(sEl, { scale: 1.12 }, { scale: 1, duration: 0.35, ease: 'power2.out' });
+          }
+        }
+
+        tick();
+        countdownTimerId = setInterval(tick, 1000);
+      }
+
+      /* ---------------------------------------------------------
          8. Boot
          --------------------------------------------------------- */
       renderContent();
@@ -4334,6 +4656,7 @@
 
       const initialRoute = normalizeRoute(window.location.hash);
       renderRoute(initialRoute);
+      initCountdownGate();
     })();
   </script>
 </body>
