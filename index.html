@@ -2522,6 +2522,9 @@
   <div id="transition-veil" aria-hidden="true"></div>
   <canvas id="confetti-canvas" aria-hidden="true"></canvas>
 
+  <!-- Background Audio (drop audio/golden-brown.mp3 to play Golden Brown; falls back to music box if missing) -->
+  <audio id="bg-audio" src="audio/golden-brown.mp3" loop preload="auto"></audio>
+
   <!-- Minimal Floating Corner Icons ONLY -->
   <button id="audio-toggle" class="corner-btn" type="button" aria-label="Toggle music box melody" title="Music Box Melody">
     <svg class="icon-music-off" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -3363,32 +3366,78 @@
           overtone.stop(now + 1.9);
         }
 
+        let fadeTimer = null;
+        let usingTrack = false;
+        const bgAudio = $('#bg-audio');
+
+        function fadeAudio(targetVol, onDone) {
+          if (!bgAudio) return;
+          if (fadeTimer) clearInterval(fadeTimer);
+          const step = targetVol > bgAudio.volume ? 0.06 : -0.08;
+          fadeTimer = setInterval(() => {
+            const next = Math.max(0, Math.min(1, bgAudio.volume + step));
+            bgAudio.volume = next;
+            if ((step > 0 && next >= targetVol) || (step < 0 && next <= targetVol)) {
+              bgAudio.volume = targetVol;
+              clearInterval(fadeTimer);
+              fadeTimer = null;
+              if (onDone) onDone();
+            }
+          }, 45);
+        }
+
+        function startSynthFallback(btn) {
+          usingTrack = false;
+          const AudioCtx = window.AudioContext || window.webkitAudioContext;
+          if (!AudioCtx) return;
+          if (!ctx) {
+            ctx = new AudioCtx();
+            masterGain = ctx.createGain();
+            masterGain.gain.setValueAtTime(0.001, ctx.currentTime);
+            masterGain.connect(ctx.destination);
+          }
+          if (ctx.state === 'suspended') ctx.resume();
+          masterGain.gain.cancelScheduledValues(ctx.currentTime);
+          masterGain.gain.exponentialRampToValueAtTime(0.32, ctx.currentTime + 0.35);
+
+          isPlaying = true;
+          btn.classList.add('playing');
+          playTone(melody[noteIdx % melody.length]);
+          noteIdx++;
+          timerId = setInterval(() => {
+            playTone(melody[noteIdx % melody.length]);
+            noteIdx++;
+          }, 560);
+        }
+
         function toggle() {
           const btn = $('#audio-toggle');
           if (!isPlaying) {
-            const AudioCtx = window.AudioContext || window.webkitAudioContext;
-            if (!AudioCtx) return;
-            if (!ctx) {
-              ctx = new AudioCtx();
-              masterGain = ctx.createGain();
-              masterGain.gain.setValueAtTime(0.001, ctx.currentTime);
-              masterGain.connect(ctx.destination);
+            if (bgAudio && bgAudio.getAttribute('src')) {
+              bgAudio.volume = 0.02;
+              const playPromise = bgAudio.play();
+              if (playPromise && typeof playPromise.then === 'function') {
+                playPromise
+                  .then(() => {
+                    usingTrack = true;
+                    isPlaying = true;
+                    btn.classList.add('playing');
+                    fadeAudio(0.65);
+                  })
+                  .catch(() => {
+                    startSynthFallback(btn);
+                  });
+                return;
+              }
             }
-            if (ctx.state === 'suspended') ctx.resume();
-            masterGain.gain.cancelScheduledValues(ctx.currentTime);
-            masterGain.gain.exponentialRampToValueAtTime(0.32, ctx.currentTime + 0.35);
-
-            isPlaying = true;
-            btn.classList.add('playing');
-            playTone(melody[noteIdx % melody.length]);
-            noteIdx++;
-            timerId = setInterval(() => {
-              playTone(melody[noteIdx % melody.length]);
-              noteIdx++;
-            }, 560);
+            startSynthFallback(btn);
           } else {
             isPlaying = false;
             btn.classList.remove('playing');
+            if (usingTrack && bgAudio) {
+              fadeAudio(0, () => bgAudio.pause());
+              usingTrack = false;
+            }
             if (timerId) {
               clearInterval(timerId);
               timerId = null;
