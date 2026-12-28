@@ -5,10 +5,9 @@ Just drop your photos into this `photos/` folder using the filenames below
 (supports .jpg, .jpeg, .png, or .webp — update the filename inside
 `index.html` under `#keepsake-data` -> `"photos"` if you use a different extension).
 
-Page 2 — #home (Instagram Carousel Post)
+Page 2 — #home (Instagram Carousel Post — 2 photos)
   - home-1.jpg
   - home-2.jpg
-  - home-3.jpg
 
 Page 3 — #letter (Paired Polaroid Frames below the letter)
   - letter-1.jpg
